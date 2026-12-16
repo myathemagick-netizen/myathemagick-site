@@ -1,0 +1,48 @@
+---
+const { active = 'overview' } = Astro.props;
+const tabs = [
+  { id: 'overview', href: '/levogyre-os', label: 'Overview' },
+  { id: 'desktop', href: '/levogyre-os/desktop', label: 'Desktop & Midnight' },
+  { id: 'vr', href: '/levogyre-os/vr', label: '12 VR Rooms & Hall' },
+  { id: 'traditions', href: '/levogyre-os/traditions', label: '9 Traditions' },
+  { id: 'commands', href: '/levogyre-os/commands', label: '26 Commands & TOML' },
+];
+---
+
+<nav class="lev-subnav" aria-label="Levogyre OS sections">
+  {tabs.map((tab) => (
+    <a href={tab.href} class={active === tab.id ? 'active' : ''} aria-current={active === tab.id ? 'page' : undefined}>
+      {tab.label}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .lev-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 24px;
+    padding: 12px 16px;
+    border: 1px solid rgba(213, 178, 255, 0.28);
+    border-radius: 7px;
+    background: rgba(20, 12, 25, 0.82);
+  }
+  .lev-subnav a {
+    padding: 8px 14px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    font: 600 13px/1.3 var(--sans);
+    color: var(--muted);
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+  .lev-subnav a:hover {
+    color: var(--heading);
+    background: rgba(213, 178, 255, 0.08);
+  }
+  .lev-subnav a.active {
+    color: #f6d58b;
+    border-color: rgba(246, 213, 139, 0.5);
+    background: rgba(246, 213, 139, 0.1);
+  }
+</style>

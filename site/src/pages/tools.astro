@@ -1,254 +1,379 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const ritesPreview = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/tool-virtual-rites.png';
+import Footer from '../components/Footer.astro';
+
+const ritesPreview = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/vr-rites-tarot.jpg';
 const audioPreview = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/tool-audio-shear-zone.png';
 const globePreview = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/tool-rivvit.png';
 const levogyrePreview = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/tool-levogyre.png';
-const previews = { 'virtual-rites': ritesPreview, 'audio-shear-zone': audioPreview, rivvit: globePreview, levogyre: levogyrePreview };
-import Footer from '../components/Footer.astro';
+
+const previews: Record<string, string> = {
+  'virtual-rites': ritesPreview,
+  'audio-shear-zone': audioPreview,
+  rivvit: globePreview,
+  levogyre: levogyrePreview,
+};
 
 const tools = [
   {
-    id: "virtual-rites",
-    icon: "✧",
-    name: "Virtual Rites",
-    tag: "Ritual spaces · Intent · VR",
-    desc: "Ritual spaces you can step into in a web browser or VR headset. Choose a rite and a place, set an intent, and follow voice guidance or move at your own pace. Includes sigil charging, a daily tarot draw, and a journal stored on your device.",
-    url: "https://myathemagick-netizen.github.io/virtual-rites/",
-    label: "Open Virtual Rites",
-    status: "live",
+    id: 'virtual-rites',
+    icon: '✧',
+    name: 'Virtual Rites',
+    tag: 'Scriptable JSON · AR/Passthrough · Tarot & Midnight',
+    desc: 'Modular, scriptable browser and Quest 3 VR/AR ritual spaces—step into Stonehenge, Grove, Temple of the Black Sun, Orbit, or Drowned Temple, or turn on AR/Passthrough to work in your own room. Write your own rituals in plain virtual-rites/1 JSON (five phases, 3D visual actions, sound/haptics, narration, and live {intent}/{hour} placeholders—no engine code required), with built-in 78-card tarot readings alongside Midnight, Spare sigils, and real-time planetary hours.',
+    url: 'https://myathemagick-netizen.github.io/virtual-rites/',
+    repoUrl: 'https://github.com/myathemagick-netizen/virtual-rites',
+    specUrl: 'https://github.com/myathemagick-netizen/virtual-rites/blob/main/docs/ritual-markup.md',
+    label: 'Open Virtual Rites',
+    status: 'live',
   },
   {
-    id: "audio-shear-zone",
-    icon: "◉",
-    name: "Audio Shear Zone",
-    tag: "Binaural · Frequency · Live Earth",
-    desc: "A binaural attunement engine built on the Crystal Path's seven elements. 25 presets ascending from Logos/Shadow at delta to Chaos/Spirit at gamma, Solfeggio carriers, environmental soundscapes, and Live Earth Sync pulling real-time NOAA space weather data. Runs entirely in the browser — no downloads, no files.",
-    url: "https://myathemagick-netizen.github.io/audio-shear-zone/",
-    label: "Open Audio Shear Zone",
-    status: "live",
+    id: 'audio-shear-zone',
+    icon: '◉',
+    name: 'Audio Shear Zone',
+    tag: 'Binaural · Monroe Focus · Live Earth Sync',
+    desc: 'A zero-dependency Web Audio attunement engine with 5 simultaneous sound layers, 25 presets across the Crystal Path and Monroe Gateway Focus levels (Focus 10–27+), Solfeggio carriers, JSON-scripted sessions, and Live Earth Sync driven by real-time NOAA space weather data.',
+    url: 'https://myathemagick-netizen.github.io/audio-shear-zone/',
+    repoUrl: 'https://github.com/myathemagick-netizen/audio-shear-zone',
+    label: 'Open Audio Shear Zone',
+    status: 'live',
   },
   {
-    id: "rivvit",
-    icon: "⬡",
-    name: "RiVViT",
-    tag: "Riftlines · Globe · VR",
-    desc: "An interactive Three.js globe mapping the icosahedral riftline network across the Earth's surface. Vortex nodes, secondary nodes, and riftline edges plotted across all 20 icosahedral faces. Open in any browser or VR headset.",
-    url: "https://myathemagick-netizen.github.io/RiVViT/",
-    label: "Open RiVViT Globe",
-    status: "live",
+    id: 'rivvit',
+    icon: '⬡',
+    name: 'RiVViT',
+    tag: 'Riftlines · 3D Globe · WebXR',
+    desc: 'Interactive Three.js & Quest WebXR globe mapping the 12 vortex nodes and 30 icosahedral riftline corridors across the Earth’s surface. Toggle comparison grids (Dodeca & Russian Crystal), inspect Atlas links, and scrub the 1830–2026 Novelty Wave alongside calculated Saturn astronomy.',
+    url: 'https://myathemagick-netizen.github.io/RiVViT/',
+    repoUrl: 'https://github.com/myathemagick-netizen/RiVViT',
+    label: 'Open RiVViT Globe',
+    status: 'live',
   },
   {
-    id: "levogyre",
-    icon: "↺",
-    name: "Levogyre",
-    tag: "Counter-rotation · Geometry · Visualization",
-    desc: "A visualization tool exploring levogyric motion — the counter-rotating energy circulation at the heart of the Myathe Magick System. Mesogyric face circulation made visible.",
-    url: "https://myathemagick-netizen.github.io/levogyre/",
-    label: "Open Levogyre",
-    status: "live",
-  },
-  {
-    id: "virtual-dreammachine",
-    icon: "◈",
-    name: "Virtual Dream Machine",
-    tag: "Dreamwork · Perception · Experimental",
-    desc: "A browser-based reimagining of Brion Gysin's Dreamachine — a flickering stroboscopic light device designed to produce hypnagogic hallucinations with eyes closed. This is an early experimental build. Enter with intention.",
-    url: "https://myathemagick-netizen.github.io/virtual-dreammachine/",
-    label: "Open Dream Machine",
-    status: "experimental",
+    id: 'levogyre',
+    icon: '↺',
+    name: 'Levogyre',
+    tag: 'Counter-rotation · Sacred Geometry · WebXR',
+    desc: 'Interactive 3D & WebXR golden-ratio gyroscope inspired by Paul Laffoley’s 1974 Levogyre—visualizing levogyric counter-rotation and mesogyric face circulation in real time.',
+    url: 'https://myathemagick-netizen.github.io/levogyre/',
+    repoUrl: 'https://github.com/myathemagick-netizen/levogyre',
+    label: 'Open Levogyre',
+    status: 'live',
   },
 ];
 ---
 
-<Layout title="Tools">
-
+<Layout
+  title="Tools"
+  description="Interactive cybermagick instruments, WebXR ritual spaces, binaural attunement engines, and TEMPLE (levogyre-os) built from the Myathe Magick System."
+>
   <div class="page-header">
-    <div class="eyebrow">Tools</div>
+    <div class="eyebrow">Tools & Instruments</div>
     <h1>Interactive instruments</h1>
-    <p class="intro">Browser-based tools built from the Myathe Magick System. No downloads. No accounts. Open and use.</p>
+    <p class="intro">
+      Open-source browser & WebXR tools built from the Myathe Magick System—plus hardware/VR sanctuary software in active development. No accounts required for the web tools.
+    </p>
   </div>
 
+  <!-- LIVE BROWSER & WEBXR TOOLS -->
   <div class="tools-list">
-    {tools.filter(tool => tool.status !== 'experimental').map(tool => (
+    {tools.map((tool) => (
       <div class="tool-row" id={tool.id}>
         <div class="tool-copy">
-          <div class="tool-left"><div class="tool-icon">{tool.icon}</div><div class="tool-tag">{tool.tag}</div></div>
-          <div class="tool-center"><h2>{tool.name}</h2><p>{tool.desc}</p></div>
-          <div class="tool-right"><a href={tool.url} target="_blank" rel="noopener noreferrer" class="tool-btn">{tool.label} ↗</a></div>
+          <div class="tool-left">
+            <div class="tool-icon">{tool.icon}</div>
+            <div class="tool-tag">{tool.tag}</div>
+          </div>
+          <div class="tool-center">
+            <h2>{tool.name}</h2>
+            {tool.status === 'experimental' && <div class="tool-badge">Experimental · Photosensitivity Warning</div>}
+            <p>{tool.desc}</p>
+          </div>
+          <div class="tool-right">
+            <a href={tool.url} target="_blank" rel="noopener noreferrer" class="tool-btn">{tool.label} ↗</a>
+            <a href={tool.repoUrl} target="_blank" rel="noopener noreferrer" class="tool-src">Source on GitHub ↗</a>
+            {'specUrl' in tool && tool.specUrl && (
+              <a href={tool.specUrl} target="_blank" rel="noopener noreferrer" class="tool-src">JSON Ritual Spec ↗</a>
+            )}
+          </div>
         </div>
-        {previews[tool.id] && <div class="tool-preview-box"><img class="tool-preview" src={previews[tool.id]} alt={tool.name + ' interface preview'} width={900} loading="lazy" /><span>Interface preview</span></div>}
+        {previews[tool.id] ? (
+          <div class="tool-preview-box">
+            <img class="tool-preview" src={previews[tool.id]} alt={`${tool.name} interface preview`} width={900} loading="lazy" />
+            <span>Live interface preview</span>
+          </div>
+        ) : (
+          <div class="tool-preview-box dream-box">
+            <div class="dream-art" aria-hidden="true">
+              <span>1–30 Hz</span>
+              <small>Delta · Theta · Alpha · Beta · Stereoscopic VR</small>
+            </div>
+            <span>Standalone browser & VR canvas · Eyes closed</span>
+          </div>
+        )}
       </div>
     ))}
   </div>
 
-<div class="coming-soon">
-    <div class="eyebrow">In development</div>
+  <!-- LEVOGYRE OS (TEMPLE) CALLOUT -->
+  <section class="temple-section" id="temple">
+    <div class="temple-header">
+      <div>
+        <div class="eyebrow">Dedicated Section · Raspberry Pi OS &amp; Quest WebXR</div>
+        <h2>Levogyre OS <span>(TEMPLE)</span></h2>
+        <p class="temple-intro">
+          A full Raspberry Pi cybermagick desktop, <strong>26 terminal commands</strong>, <strong>9 primary-source traditions</strong> (Alchemy, Goetia, Enochian, Geomancy, Planetary Magic, Tree of Life, Runes, I Ching, Tarot), <strong>12 Quest WebXR rooms</strong> connected by <strong>The Hall</strong> hub with Piper narration, and <strong>Midnight</strong> the desktop familiar.
+        </p>
+        <div class="temple-links">
+          <a href="/levogyre-os" class="design-button primary">Enter Levogyre OS →</a>
+          <a href="/levogyre-os/desktop" class="design-button">Desktop &amp; Midnight</a>
+          <a href="/levogyre-os/vr" class="design-button">12 VR Rooms &amp; Hall</a>
+          <a href="/levogyre-os/traditions" class="design-button">9 Traditions</a>
+          <a href="/levogyre-os/commands" class="design-button">26 Commands</a>
+        </div>
+      </div>
+      <div class="temple-preview">
+        <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/temple-08.jpg" alt="The Chamber of Wheels VR room in Levogyre OS" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- IN DEVELOPMENT / CONCEPTS -->
+  <div class="coming-soon">
+    <div class="eyebrow">Also on the workbench</div>
     <div class="cs-grid">
-      {tools.filter(tool => tool.status === "experimental").map(tool => <div class="cs-card" id={tool.id}><div class="cs-icon">{tool.icon}</div><div class="cs-name">{tool.name}</div><div class="tool-badge">Experimental · In development</div><p class="cs-desc">{tool.desc}</p></div>)}
       <div class="cs-card">
         <div class="cs-icon">⟡</div>
         <div class="cs-name">Novelty Window</div>
-        <div class="cs-desc">An dishabit tracker mapped to the seven Crystal Path elements. Where a habit tracker reinforces repetition, the Novelty Window tracks disruption — a window into everywhen.</div>
+        <div class="cs-desc">A dishabit tracker mapped to the seven Crystal Path elements. Where a habit tracker reinforces repetition, the Novelty Window tracks disruption — a window into everywhen.</div>
       </div>
-        <div class="cs-card">
+      <div class="cs-card">
         <div class="cs-icon">∞</div>
         <div class="cs-name">Joymoire</div>
         <div class="cs-desc">The opposite of a grimoire — joy instead of grim. A cut-up method book for chaos magick practice. Chance operations, recombination, and emergence as a working magical technique.</div>
       </div>
+      <a href="/games" class="cs-card cs-link-card">
+        <div class="cs-icon">✦</div>
+        <div class="cs-name">WoW Addon Suite</div>
+        <div class="cs-desc">Solo Compass v0.6.1, Tame Helper, and Polymorph Helper — open-source Lua utilities on GitHub.</div>
+        <span class="cs-cta">View under Games →</span>
+      </a>
+      <a href="/studio/" class="cs-card cs-link-card">
+        <div class="cs-icon">◈</div>
+        <div class="cs-name">Myathe Magick Studio</div>
+        <div class="cs-desc">Information page and privacy policy for the personal desktop analytics & planning dashboard.</div>
+        <span class="cs-cta">About Studio →</span>
+      </a>
     </div>
   </div>
 
   <Footer />
-
 </Layout>
 
 <style>
   :global(body) { overflow-x: hidden; }
-
-  .page-header {
-    padding: 64px 40px 48px;
-    border-bottom: 1px solid rgba(139,92,246,0.08);
-    max-width: 700px;
-  }
-  .eyebrow {
-    font-size: 10px;
-    letter-spacing: 0.5em;
-    color: var(--muted);
-    margin-bottom: 16px;
-    font-family: 'Cinzel', serif;
-    text-transform: uppercase;
-  }
-  h1 {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(1.6rem, 3vw, 2.4rem);
-    font-weight: 400;
-    color: var(--heading);
-    margin-bottom: 16px;
-    letter-spacing: 0.04em;
-  }
-  .intro {
-    font-size: 16px;
-    color: var(--text);
-    font-weight: 300;
-    line-height: 1.8;
-  }
-
-  .tools-list {
-    border-bottom: 1px solid rgba(139,92,246,0.08);
-  }
-  .tool-row {
-    display: grid;
-    grid-template-columns: 140px 1fr 200px;
-    gap: 32px;
-    padding: 48px 40px;
-    border-bottom: 1px solid rgba(139,92,246,0.06);
-    align-items: center;
-    transition: background 0.15s;
-  }
-  .tool-row:hover { background: rgba(109,40,217,0.04); }
-  .tool-row:last-child { border-bottom: none; }
-
-  .tool-left {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .tool-icon {
-    font-size: 28px;
-    color: var(--muted);
-  }
-  .tool-tag {
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    color: var(--muted);
-    font-family: 'Cinzel', serif;
-    line-height: 1.6;
-  }
   .tool-badge {
-    font-size: 9px;
-    letter-spacing: 0.2em;
-    color: #f59e0b;
-    border: 1px solid rgba(245,158,11,0.25);
-    padding: 3px 8px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    padding: 4px 10px;
+    border-radius: 4px;
     width: fit-content;
-    font-family: 'Cinzel', serif;
+    font-family: var(--mono);
+    margin: 0 0 12px;
   }
-
-  .tool-center h2 {
-    font-family: 'Cinzel', serif;
-    font-size: 20px;
-    font-weight: 400;
-    color: var(--lavender);
-    margin-bottom: 12px;
-    letter-spacing: 0.04em;
-  }
-  .tool-center p {
-    font-size: 15px;
-    color: var(--text);
-    line-height: 1.8;
-    font-weight: 300;
-  }
-
   .tool-right {
     display: flex;
-    justify-content: flex-end;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
   }
-  .tool-btn {
-    font-family: 'Cinzel', serif;
-    font-size: 11px;
-    letter-spacing: 0.2em;
+  .tool-src {
+    font: 600 13px/1.4 var(--sans);
     color: var(--lavender);
-    border: 1px solid rgba(167,139,250,0.3);
-    padding: 12px 20px;
-    background: rgba(109,40,217,0.1);
-    text-decoration: none;
-    transition: background 0.2s;
-    white-space: nowrap;
+  }
+  .tool-src:hover {
+    color: var(--mint);
+    text-decoration: underline;
+  }
+  .dream-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .dream-art {
+    aspect-ratio: 16/10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background:
+      repeating-radial-gradient(circle at center, rgba(213, 178, 255, 0.16) 0 12px, rgba(20, 12, 25, 0.95) 12px 26px);
     text-align: center;
+    padding: 24px;
   }
-  .tool-btn:hover { background: rgba(109,40,217,0.25); }
+  .dream-art span {
+    font: 700 42px/1 var(--display);
+    color: var(--heading);
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 24px rgba(162, 241, 208, 0.45);
+  }
+  .dream-art small {
+    font: 12px/1.5 var(--mono);
+    color: var(--mint);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
 
-  .coming-soon {
-    padding: 56px 40px;
-    border-bottom: 1px solid rgba(139,92,246,0.06);
+  .temple-section {
+    margin: 34px 3% 16px;
+    padding: 36px;
+    border: 1px solid rgba(213, 178, 255, 0.45);
+    border-radius: 8px;
+    background: radial-gradient(ellipse at top right, rgba(162, 241, 208, 0.1), transparent 55%), linear-gradient(135deg, #201525, #120c18);
   }
+  .temple-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
+    gap: 28px;
+    align-items: center;
+  }
+  .temple-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .temple-preview {
+    border: 1px solid rgba(246, 213, 139, 0.4);
+    border-radius: 7px;
+    overflow: hidden;
+    background: #0a0710;
+  }
+  .temple-preview img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+  }
+  .temple-header h2 {
+    font: 700 clamp(28px, 3vw, 40px)/1.15 var(--display);
+    color: var(--heading);
+    margin: 8px 0 14px;
+  }
+  .temple-header h2 span {
+    font-family: var(--mono);
+    font-size: 0.58em;
+    color: var(--mint);
+    font-weight: 400;
+  }
+  .temple-intro {
+    font: 16px/1.75 var(--sans);
+    color: var(--text);
+  }
+  .temple-meta {
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: rgba(14, 9, 20, 0.78);
+    display: grid;
+    gap: 10px;
+    font: 13px/1.6 var(--sans);
+    color: var(--muted);
+  }
+  .temple-meta strong {
+    color: var(--lavender);
+    font-family: var(--mono);
+    font-weight: 600;
+  }
+  .temple-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .temple-card {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    overflow: hidden;
+    background: #140c19;
+    display: flex;
+    flex-direction: column;
+  }
+  .temple-card:first-child {
+    grid-column: span 2;
+  }
+  .temple-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    background: #0a0710;
+  }
+  .temple-card:first-child img {
+    aspect-ratio: 21/9;
+  }
+  .temple-card figcaption {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .temple-card strong {
+    font: 600 16px/1.3 var(--display);
+    color: var(--heading);
+  }
+  .temple-card span {
+    font: 13px/1.6 var(--sans);
+    color: var(--muted);
+  }
+
   .cs-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: rgba(139,92,246,0.06);
-    margin-top: 32px;
-    max-width: 700px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+    max-width: none;
   }
   .cs-card {
-    background: #09090f;
-    padding: 32px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
-  .cs-icon { font-size: 20px; color: #2d2040; margin-bottom: 12px; }
-  .cs-name {
-    font-family: 'Cinzel', serif;
-    font-size: 14px;
-    color: var(--muted);
-    margin-bottom: 8px;
-    letter-spacing: 0.05em;
+  .cs-icon {
+    font-size: 20px;
+    color: var(--lavender);
   }
-  .cs-desc { font-size: 13px; color: #2d2040; line-height: 1.7; font-weight: 300; }
+  .cs-link-card {
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .cs-link-card:hover {
+    border-color: var(--mint) !important;
+    background: #2b1d33 !important;
+  }
+  .cs-cta {
+    margin-top: 8px;
+    font: 600 14px/1.4 var(--sans);
+    color: var(--mint);
+  }
 
-  @media (max-width: 800px) {
-    .page-header { padding: 40px 24px 32px; }
-    .tool-row {
+  @media (max-width: 960px) {
+    .temple-header, .temple-gallery {
       grid-template-columns: 1fr;
-      padding: 36px 24px;
-      gap: 20px;
     }
-    .tool-left {
-      flex-direction: row;
-      align-items: center;
-      gap: 16px;
+    .temple-card:first-child {
+      grid-column: span 1;
     }
-    .tool-right { justify-content: flex-start; }
-    .cs-grid { grid-template-columns: 1fr; }
-    .coming-soon { padding: 40px 24px; }
+  }
+  @media (max-width: 800px) {
+    .temple-section {
+      padding: 22px;
+    }
+    .cs-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

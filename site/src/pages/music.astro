@@ -9,17 +9,47 @@ const sorted = allTracks.sort((a, b) => {
   if (a.data.volume !== b.data.volume) return a.data.volume - b.data.volume;
   return a.data.track - b.data.track;
 });
+
+const sunoProfileUrl = 'https://suno.com/@myathe_magick';
+const sunoTracks = [
+  {
+    id: 'd9bbd7da-2dd5-4b04-8500-2377567bf59e',
+    title: 'Levogyre Prototype (real 1999)',
+    tag: 'IDM',
+  },
+  {
+    id: '6e93459e-37b2-448c-806d-bf6089c5601d',
+    title: '「フロッグ・レボリューション」 (Frog Revolution)',
+    tag: 'glitch-hyperpop',
+  },
+  {
+    id: '0f528edc-703d-48b4-a21b-5b9a8b4cebf0',
+    title: 'BLISS (WINDOWS 11)',
+    tag: 'UK garage',
+  },
+  {
+    id: '07ff7d2a-f80f-4737-bd98-00235ba7daf3',
+    title: 'Strange Loop (slopcore)',
+    tag: 'hyperpop',
+  },
+];
 ---
 
 <Layout title="Music">
 
   <div class="page-header">
-    <div class="eyebrow">Music · MTA Catalog</div>
-    <h1>Metis Temp Agency<br><em>audio transmissions</em></h1>
+    <div>
+      <div class="eyebrow">Music · MTA Catalog &amp; Suno</div>
+      <h1>Metis Temp Agency<br><em>audio transmissions</em></h1>
+      <div class="header-actions">
+        <a href={sunoProfileUrl} target="_blank" rel="noopener noreferrer" class="design-button primary">Listen on Suno (@myathe_magick) ↗</a>
+        <a href="#suno-featured" class="design-button">Featured Suno Tracks ↓</a>
+      </div>
+    </div>
     <div class="mta-badge">
       <div class="mta-line">METIS TEMP AGENCY // AUDIO DIV.</div>
       <div class="mta-line">STATUS: <span>ACTIVE TRANSMISSION</span></div>
-      <div class="mta-line">CATALOG REF: <span>MTA-AUDIO-2025</span></div>
+      <div class="mta-line">CATALOG REF: <span>MTA-AUDIO-2026</span></div>
       <div class="mta-line">CLEARANCE: <span>OPEN</span></div>
       <div class="mta-line">DIRECTIVE: <span>SHIFT YOUR FREQUENCY</span><span class="blink"></span></div>
     </div>
@@ -32,7 +62,7 @@ const sorted = allTracks.sort((a, b) => {
     </div>
 
     {sorted.map((track, i) => (
-      <div class="track" role="button" tabindex="0" aria-label={`Play ${track.data.title}`} onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }" id={`track-${i}`} data-url={track.data.audioUrl} data-index={i} onclick={`playTrack(${i}, '${track.data.audioUrl}', '${track.data.title}')`}>
+      <div class="track" role="button" tabindex="0" aria-label={`Play ${track.data.title}`} id={`track-${i}`} data-url={track.data.audioUrl} data-title={track.data.title} data-index={i}>
         <div class="track-num">
           <span class="num">{String(track.data.track).padStart(2,'0')}</span>
           <div class="bars" id={`bars-${i}`} style="display:none">
@@ -59,11 +89,48 @@ const sorted = allTracks.sort((a, b) => {
       <a href="/system">CLASSIFIED: learn more about MTA ↗</a>
     </div>
     <div class="mta-credits">
-      AUDIO: SUNO AI GENERATION<br/>
+      AUDIO: <a href={sunoProfileUrl} target="_blank" rel="noopener noreferrer">SUNO (@MYATHE_MAGICK) ↗</a><br/>
       SIGIL INTENT: MYATHE MAGICK SYSTEM<br/>
       ALL TRANSMISSIONS: CC BY-NC
     </div>
   </div>
+
+  <!-- FEATURED ON SUNO -->
+  <section class="suno-section" id="suno-featured" aria-labelledby="suno-heading">
+    <div class="suno-head">
+      <div>
+        <div class="eyebrow">Live from Suno · @myathe_magick</div>
+        <h2 id="suno-heading">Featured on Suno</h2>
+        <p class="suno-intro">
+          Stream recent tracks directly from Suno below, or open the full profile for all releases and custom voices.
+        </p>
+      </div>
+      <a href={sunoProfileUrl} target="_blank" rel="noopener noreferrer" class="design-button primary">Full Catalog on Suno ↗</a>
+    </div>
+    <div class="suno-grid">
+      {sunoTracks.map((track) => (
+        <article class="suno-card">
+          <div class="suno-card-top">
+            <div>
+              <h3>{track.title}</h3>
+              <span class="suno-tag">{track.tag}</span>
+            </div>
+            <a href={`https://suno.com/song/${track.id}`} target="_blank" rel="noopener noreferrer" class="suno-open">Open on Suno ↗</a>
+          </div>
+          <div class="suno-embed-wrap">
+            <iframe
+              src={`https://suno.com/embed/${track.id}`}
+              title={`${track.title} — Suno audio player`}
+              width="100%"
+              height="240"
+              loading="lazy"
+              allow="autoplay; encrypted-media"
+            ></iframe>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
 
   <!-- STICKY PLAYER -->
   <div class="player" id="player">
@@ -107,6 +174,18 @@ const sorted = allTracks.sort((a, b) => {
   let currentIndex = -1;
   let isPlaying = false;
   const tracks = [...document.querySelectorAll('.track')];
+
+  tracks.forEach((el, idx) => {
+    el.addEventListener('click', () => {
+      playTrack(idx, el.dataset.url, el.dataset.title);
+    });
+    el.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        playTrack(idx, el.dataset.url, el.dataset.title);
+      }
+    });
+  });
 
   function formatTime(s) {
     if (isNaN(s)) return '0:00';
@@ -400,6 +479,96 @@ function loadCoverArt(url) {
     text-align: right;
     line-height: 2;
   }
+  .mta-credits a {
+    color: var(--mint);
+    text-decoration: none;
+  }
+  .mta-credits a:hover { text-decoration: underline; }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  /* SUNO SECTION */
+  .suno-section {
+    padding: 44px 4%;
+    max-width: 1200px;
+    margin: 0 auto;
+    border-bottom: 1px solid rgba(139,92,246,0.1);
+  }
+  .suno-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .suno-head h2 {
+    font: 600 32px/1.2 var(--display);
+    color: var(--heading);
+    margin: 0 0 8px;
+  }
+  .suno-intro {
+    font: 16px/1.7 var(--sans);
+    color: var(--text);
+    max-width: 58ch;
+  }
+  .suno-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .suno-card {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(40, 27, 48, 0.72), rgba(16, 10, 22, 0.94));
+    display: flex;
+    flex-direction: column;
+  }
+  .suno-card-top {
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex: 1;
+    border-bottom: 1px solid rgba(213, 178, 255, 0.14);
+  }
+  .suno-card-top h3 {
+    font: 600 17px/1.35 var(--sans);
+    color: var(--heading);
+    margin: 0 0 6px;
+  }
+  .suno-tag {
+    display: inline-block;
+    font: 10px/1.3 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--mint);
+    border: 1px solid rgba(162, 241, 208, 0.28);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .suno-open {
+    font: 12px/1.4 var(--mono);
+    color: var(--lavender);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .suno-open:hover { color: var(--mint); text-decoration: underline; }
+  .suno-embed-wrap {
+    background: #0b0711;
+  }
+  .suno-embed-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 240px;
+    border: 0;
+  }
 
   /* STICKY PLAYER */
   .player {
@@ -526,6 +695,7 @@ function loadCoverArt(url) {
   :global(footer) { margin-bottom: 72px; }
 
   @media (max-width: 800px) {
+    .suno-grid { grid-template-columns: 1fr; }
     .page-header {
       grid-template-columns: 1fr;
       padding: 40px 24px 32px;

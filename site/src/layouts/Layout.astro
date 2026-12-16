@@ -3,7 +3,26 @@ import PageNavigation from '../components/PageNavigation.astro';
 import '../styles/interior.css';
 import Nav from '../components/Nav.astro';
 import '../styles/theme.css';
-const { noindex = false, canonical, title = "Home", description = "A living system at the intersection of sacred geometry, chaos magick, torsion field physics, and the structure of time itself." } = Astro.props;
+
+const defaultDescription =
+  'A living system at the intersection of sacred geometry, chaos magick, torsion field physics, interactive rituals, and metaphysical game design.';
+const defaultOgImage =
+  'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/atlas-connections-hero.png';
+
+const {
+  noindex = false,
+  canonical,
+  title = 'Home',
+  description = defaultDescription,
+  ogImage = defaultOgImage,
+} = Astro.props;
+
+const siteBase = Astro.site ?? new URL('https://myathemagick.com');
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteBase).toString();
+const resolvedOgImage = ogImage.startsWith('http')
+  ? ogImage
+  : new URL(ogImage, siteBase).toString();
+const fullTitle = title === 'Home' ? 'Myathe Magick · At the Frontiers of Cybermagick' : `${title} · Myathe Magick`;
 ---
 <!doctype html>
 <html lang="en">
@@ -22,22 +41,39 @@ const { noindex = false, canonical, title = "Home", description = "A living syst
       }
     </script>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / Social Previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Myathe Magick" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+
     <title>{title} · Myathe Magick</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <Nav />
-    <main id="main-content" class:list={{'inner-page': Astro.url.pathname !== '/'}}>
-    {Astro.url.pathname !== '/' && <PageNavigation title={title} />}
-    <slot />
+    <main id="main-content" class:list={{ 'inner-page': Astro.url.pathname !== '/' }}>
+      {Astro.url.pathname !== '/' && <PageNavigation title={title} />}
+      <slot />
     </main>
   </body>
 </html>
@@ -47,7 +83,7 @@ const { noindex = false, canonical, title = "Home", description = "A living syst
   html, body {
     background: #09090f;
     color: var(--text);
-    font-family: 'Crimson Pro', Georgia, serif;
+    font-family: var(--serif, 'Crimson Pro', Georgia, serif);
     min-height: 100vh;
   }
   a { color: inherit; text-decoration: none; }

@@ -1,4 +1,4 @@
-:root { --bg:#140c19; --panel:#201525; --text:#e4d7e8; --heading:#fff0df; --muted:#c2aacb; --lavender:#d5b2ff; --mint:#a2f1d0; --coral:#ff8278; --line:#765d7e; --sans:Arial,Helvetica,sans-serif; --display:Arial,Helvetica,sans-serif; }
+:root { --bg:#140c19; --panel:#201525; --text:#e4d7e8; --heading:#fff0df; --muted:#c2aacb; --lavender:#d5b2ff; --mint:#a2f1d0; --coral:#ff8278; --line:#765d7e; --sans:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; --display:'Cinzel',Georgia,serif; --serif:'Crimson Pro',Georgia,serif; --mono:'Share Tech Mono',ui-monospace,Consolas,monospace; }
 html { scroll-behavior:smooth; scroll-padding-top:110px; }
 body { background:radial-gradient(ellipse at 70% 0%,#302039 0%,var(--bg) 65%) !important; color:var(--text); }
 main { max-width:1560px; margin:auto; }

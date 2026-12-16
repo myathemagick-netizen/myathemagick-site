@@ -7,9 +7,23 @@ const atlasArt = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refre
 const audioArt = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/tool-audio-shear-zone.png';
 const globeArt = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/tool-rivvit.png';
 const ritesArt = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/tool-virtual-rites.png';
-const gameArt = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/mycelium-concept-interior.webp';
+const gameArt = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/mycelium/aftergrowth-wild.jpg';
+const underbloomArt = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/underbloom/duel-preview.jpg';
+const ascensionArt = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/ascension-wars/aw-planetarium.jpg';
+const templeArt = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/temple-08.jpg';
 const levogyreArt = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/tool-levogyre.png';
-const projectArt = { 'myathemagick.com':atlasArt, 'Audio Shear Zone':audioArt, RiVViT:globeArt, 'Virtual Rites':ritesArt, Mycelium:gameArt, Levogyre:levogyreArt, 'The Crystal Path Course':atlasArt };
+const projectArt: Record<string, string> = {
+  'Mycelium: Aftergrowth': gameArt,
+  Underbloom: underbloomArt,
+  'Ascension Wars': ascensionArt,
+  'TEMPLE (levogyre-os)': templeArt,
+  'myathemagick.com': atlasArt,
+  'Audio Shear Zone': audioArt,
+  RiVViT: globeArt,
+  'Virtual Rites': ritesArt,
+  Levogyre: levogyreArt,
+  'The Crystal Path Course': atlasArt,
+};
 const lineageImages = { 'Alfred Jarry': {url:'https://upload.wikimedia.org/wikipedia/commons/d/d3/Alfred_Jarry.jpg',source:'https://commons.wikimedia.org/wiki/File:Alfred_Jarry.jpg',credit:'Atelier Nadar, 1896 · Public domain'}, 'Nicholas Roerich': {url:'https://upload.wikimedia.org/wikipedia/commons/c/ce/Nicholas_Roerich_005.jpg',source:'https://commons.wikimedia.org/wiki/File:Nicholas_Roerich_005.jpg',credit:'Nicholas Roerich, Red Horses, 1925 · Public domain'} };
 import Footer from '../components/Footer.astro';
 
@@ -133,14 +147,18 @@ const lineage = [
 const categories = [...new Set(lineage.map(l => l.category))];
 
 const projects = [
-  { name: "Mycelium", desc: "A voxel survival game of ruins, discovery, and fungal regrowth. In development.", url: "/game" },
-  { name: "Virtual Rites", desc: "Browser and VR ritual spaces, sigil charging, and guided practice.", url: "https://myathemagick-netizen.github.io/virtual-rites/" },
-  { name: "Levogyre", desc: "Explore counter-rotation through an interactive gyroscope visualization.", url: "https://myathemagick-netizen.github.io/levogyre/" },
-  { name: "myathemagick.com", desc: "This site — the canonical home of the System.", url: "/" },
-  { name: "Audio Shear Zone", desc: "Binaural attunement engine with Live Earth Sync.", url: "https://myathemagick-netizen.github.io/audio-shear-zone/" },
-  { name: "RiVViT", desc: "Interactive VR globe mapping the icosahedral riftline network.", url: "https://myathemagick-netizen.github.io/RiVViT/" },
-  { name: "YouTube Channel", desc: "Essay videos, music, and Nyx Nightshade transmissions.", url: "https://youtube.com/channel/UClWbNxQMrx-XB3h8xXh_oxQ/" },
+  { name: "Mycelium: Aftergrowth", desc: "Voxel survival in reclaimed ruins (Godot 4.7, Alpha 623+, Dec 2026 visual & UI overhaul).", url: "/game" },
+  { name: "Underbloom", desc: "Occult mycelium tactical card duel with 3-Boss Expeditions, Grafts, and Local 2P Pass-and-Play.", url: "/games/underbloom" },
+  { name: "Ascension Wars", desc: "Modern-setting occult conspiracy MMORPG prototype in Unity—built around strong class identity.", url: "/games/ascension-wars" },
+  { name: "TEMPLE (levogyre-os)", desc: "Raspberry Pi cybermagick OS with 9 primary-source traditions, 12 Quest VR rooms linked by The Hall, 26 CLI commands, and Midnight the familiar.", url: "/levogyre-os" },
+  { name: "Virtual Rites", desc: "Browser and Quest Mixed-Reality ritual spaces, Spare sigil reduction, tarot, and guided practice.", url: "https://myathemagick-netizen.github.io/virtual-rites/" },
+  { name: "RiVViT", desc: "Interactive Three.js & WebXR globe mapping all 30 icosahedral riftlines and the 1830–2026 Novelty Wave.", url: "https://myathemagick-netizen.github.io/RiVViT/" },
+  { name: "Audio Shear Zone", desc: "Binaural attunement engine with Monroe Focus presets and NOAA Live Earth Sync.", url: "https://myathemagick-netizen.github.io/audio-shear-zone/" },
+  { name: "Levogyre", desc: "Interactive WebXR golden-ratio gyroscope exploring counter-rotation.", url: "https://myathemagick-netizen.github.io/levogyre/" },
+  { name: "WoW Addon Suite", desc: "Solo Compass v0.6.1, Tame Helper, and Polymorph Helper — open-source Lua utilities.", url: "/games" },
+  { name: "YouTube Channel", desc: "142+ video essays, Mycelium Dev Notebooks, music, and Nyx Nightshade transmissions.", url: "https://youtube.com/channel/UClWbNxQMrx-XB3h8xXh_oxQ/" },
   { name: "Hacking Reality", desc: "A practical manual for integrating AI into chaos magick practice.", url: "https://ko-fi.com/s/06da22b151" },
+  { name: "Myathe Magick Studio", desc: "Personal desktop analytics & planning dashboard (info & privacy policy).", url: "/studio/" },
   { name: "The Crystal Path Course", desc: "A seven-module curriculum ascending the Crystal Path. In development.", url: "/system" },
 ];
 ---
@@ -207,7 +225,7 @@ const projects = [
     <div class="about-illustrated section-banner"><img class="about-background" src={gameArt} alt="" width={1000} loading="lazy" /><h2 class="section-label about-section-heading">Current projects</h2></div>
     <div class="projects-grid">
       {projects.map(p => (
-        <a href={p.url} class="project-card about-illustrated" target={p.url.startsWith('http') ? '_blank' : '_self'}>
+        <a href={p.url} class="project-card about-illustrated" target={p.url.startsWith('http') ? '_blank' : undefined} rel={p.url.startsWith('http') ? 'noopener noreferrer' : undefined}>
           {projectArt[p.name] ? <img class="about-background" src={projectArt[p.name]} alt="" width={650} loading="lazy" /> : <LineageMotif name={p.name === 'Hacking Reality' ? 'William S. Burroughs' : 'Genesis P-Orridge'} />}
           <div class="project-name">{p.name}</div>
           <div class="project-desc">{p.desc}</div>
@@ -223,10 +241,15 @@ const projects = [
     <p class="section-desc">Follow the work across platforms. New essays on Substack, videos on YouTube, tools on GitHub.</p></div>
     <div class="connect-grid">
       <a href="https://github.com/myathemagick-netizen" target="_blank" rel="noopener noreferrer" class="connect-card"><PlatformIcon name="GitHub" /><div class="connect-name">GitHub</div><div class="connect-desc">Source code, tools, and projects from Myathe Magick</div><div class="connect-link">↗ Explore repositories</div></a>
-      <a href="https://youtube.com/channel/UClWbNxQMrx-XB3h8xXh_oxQ/" target="_blank" class="connect-card">
+      <a href="https://youtube.com/channel/UClWbNxQMrx-XB3h8xXh_oxQ/" target="_blank" rel="noopener noreferrer" class="connect-card">
         <PlatformIcon name="YouTube" /><div class="connect-name">YouTube</div>
         <div class="connect-desc">Essay videos, music, and Nyx Nightshade transmissions</div>
         <div class="connect-link">↗ Subscribe</div>
+      </a>
+      <a href="https://suno.com/@myathe_magick" target="_blank" rel="noopener noreferrer" class="connect-card">
+        <PlatformIcon name="Suno" /><div class="connect-name">Suno</div>
+        <div class="connect-desc">Full Suno music catalog — cybermagick transmissions, IDM, synth-pop &amp; experimental tracks</div>
+        <div class="connect-link">↗ Listen on Suno</div>
       </a>
       <a href="https://myathemagick.substack.com/" target="_blank" class="connect-card">
         <PlatformIcon name="Substack" /><div class="connect-name">Substack</div>

@@ -1,0 +1,245 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import LevogyreSubnav from '../../components/LevogyreSubnav.astro';
+
+const desktopLayers = [
+  {
+    kicker: 'Polybar · Top Bar',
+    title: 'Real-Time Sky Telemetry',
+    body: 'Elemental workspaces (Fire, Water, Air, Earth) on the left; live planetary hour and minutes remaining, Moon phase and sign, NOAA geomagnetic Kp index, solar wind, and Reichian OR/DOR atmosphere score on the right.',
+  },
+  {
+    kicker: 'Conky · Side Panel',
+    title: 'All 24 Planetary Hours & Cycles',
+    body: 'Lists every day and night planetary hour with the active hour highlighted, alongside Sun rise/set, Moon illumination, NOAA space weather, Maya Tzolk’in & Haab’, Chinese Four Pillars, Discordian date, and personal biorhythms.',
+  },
+  {
+    kicker: 'dunst · Hourly Turn',
+    title: 'Planetary Hour Notifications',
+    body: 'Each time the planetary hour turns, a quiet desktop notification announces the incoming ruler and what kinds of workings the moment favors.',
+  },
+  {
+    kicker: 'Openbox · Rofi · Alacritty',
+    title: 'Black-Violet & Gold X11 Stack',
+    body: 'Lightweight, keyboard-first desktop running on Raspberry Pi OS Lite with custom LightDM login, boot splash, right-click menu, and instant keybindings (Super+Space launcher, Super+F familiar, Super+E the moment, Super+B grimoire, Super+H planetary hours).',
+  },
+];
+---
+
+<Layout
+  title="Desktop & Midnight · Levogyre OS"
+  description="The black-violet and gold Raspberry Pi X11 desktop of Levogyre OS (TEMPLE), featuring Midnight the desktop cat familiar, hourly sky telemetry, phone sync, and privacy/VNC tools."
+  ogImage="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/repo/desktop.jpg"
+>
+  <div class="lev-wrap">
+    <LevogyreSubnav active="desktop" />
+
+    <header class="page-head">
+      <div class="kicker">01 / Levogyre OS · Desktop &amp; Familiar</div>
+      <h1>A desktop governed by<br /><em>time and sky</em></h1>
+      <p class="intro">
+        Built atop Raspberry Pi OS Lite with Openbox, Polybar, Rofi, Conky, dunst, picom, and Alacritty—designed to stay light enough for a Pi while turning the entire operating environment into a living astrological instrument.
+      </p>
+    </header>
+
+    <figure class="desktop-hero-shot">
+      <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/repo/desktop.jpg" alt="Levogyre OS X11 desktop showing Fire/Water/Air/Earth workspaces, live top bar, 24 planetary hours panel, gold heptagram wallpaper, and Midnight in the bottom-left." />
+      <figcaption>
+        <strong>The live Raspberry Pi desktop</strong> — Elemental workspaces, top-bar sky telemetry, all 24 planetary hours on the right, and Midnight greeting you in the corner.
+      </figcaption>
+    </figure>
+
+    <section class="layers-grid">
+      {desktopLayers.map((layer) => (
+        <article class="layer-card">
+          <div class="card-kicker">{layer.kicker}</div>
+          <h2>{layer.title}</h2>
+          <p>{layer.body}</p>
+        </article>
+      ))}
+    </section>
+
+    <section class="midnight-feature design-panel">
+      <div class="midnight-copy">
+        <div class="kicker">Digital Familiar &amp; Desktop Menu</div>
+        <h2>Meet Midnight</h2>
+        <p>
+          <strong>Midnight</strong> is the black cat familiar who lives in the corner of the desktop, follows the sky, and speaks up as cycles shift. Click Midnight (or press <code>Super+F</code>) for an instant menu: draw a card, rate the air, or log an entry straight into your ritual journal.
+        </p>
+        <p>
+          Midnight also stands beside you inside VR (in <em>The Chamber of Wheels</em> and <em>The Laboratory</em>), reminds you an hour before a pinned rite begins, and syncs with the companion phone app (<code>temple-familiar</code>) over the local Sync API.
+        </p>
+      </div>
+      <div class="midnight-shots">
+        <figure class="midnight-media">
+          <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/repo/familiar.png" alt="Midnight the black cat familiar saying Welcome to TEMPLE. I'm Midnight." loading="lazy" />
+          <figcaption>Midnight on the desktop — follows the sky and speaks up as hours turn.</figcaption>
+        </figure>
+        <figure class="midnight-media">
+          <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/repo/menu.png" alt="TEMPLE Openbox desktop menu with keyboard shortcuts and Sky & cycles submenu open." loading="lazy" />
+          <figcaption>Right-click desktop menu &amp; <code>Super</code> shortcuts for every toolkit and cycle.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ops-grid">
+      <article class="ops-card">
+        <div class="card-kicker">Recording &amp; Demos</div>
+        <h3><code>temple privacy</code></h3>
+        <p>
+          One-command privacy mode built specifically for taking clean screenshots and recording YouTube videos—automatically masking your geographic coordinates, sunrise/sunset times, and anything computed from your birth date.
+        </p>
+      </article>
+      <article class="ops-card">
+        <div class="card-kicker">Remote Access</div>
+        <h3><code>temple vnc</code> &amp; SSH</h3>
+        <p>
+          Every CLI command runs cleanly over SSH from another machine, while <code>temple vnc</code> spins up an on-demand <code>x11vnc</code> session tunneled through SSH (staying completely off until you ask for it).
+        </p>
+      </article>
+      <article class="ops-card">
+        <div class="card-kicker">Network Watchdog</div>
+        <h3><code>wifi</code> &amp; <code>temple</code></h3>
+        <p>
+          Dedicated Pi maintenance commands to check running services, read logs, pull updates, switch Wi-Fi networks, and keep the headless/VR rite server reachable on your LAN.
+        </p>
+      </article>
+    </section>
+
+    <div class="pager">
+      <a href="/levogyre-os" class="design-button">← Overview</a>
+      <a href="/levogyre-os/vr" class="design-button primary">Next: The Hall &amp; 12 VR Rooms →</a>
+    </div>
+  </div>
+
+  <Footer />
+</Layout>
+
+<style>
+  .lev-wrap { padding: 12px 3% 48px; }
+  .page-head {
+    padding: 32px 36px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: radial-gradient(ellipse at top right, rgba(246, 213, 139, 0.1), transparent 60%), linear-gradient(135deg, #201525, #140c19);
+    margin-bottom: 24px;
+  }
+  .page-head h1 {
+    font: 700 clamp(32px, 3.8vw, 52px)/1.1 var(--display);
+    color: var(--heading);
+    margin: 12px 0 14px;
+  }
+  .page-head h1 em { font-style: italic; font-family: var(--serif); color: #f6d58b; }
+  .intro { font: 17px/1.75 var(--sans); color: var(--text); max-width: 68ch; }
+
+  .desktop-hero-shot {
+    margin-bottom: 28px;
+    border: 1px solid rgba(246, 213, 139, 0.4);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #0a0710;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+  .desktop-hero-shot img { display: block; width: 100%; height: auto; }
+  .desktop-hero-shot figcaption {
+    padding: 14px 20px;
+    font: 14px/1.6 var(--sans);
+    color: var(--muted);
+    border-top: 1px solid rgba(246, 213, 139, 0.18);
+  }
+  .desktop-hero-shot strong { color: var(--heading); }
+
+  .layers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+  .layer-card, .ops-card {
+    padding: 26px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: linear-gradient(135deg, rgba(40, 27, 48, 0.72), rgba(20, 12, 25, 0.9));
+  }
+  .card-kicker {
+    font: 11px/1.4 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #f6d58b;
+    margin-bottom: 8px;
+  }
+  .layer-card h2, .ops-card h3 {
+    font: 700 22px/1.3 var(--display);
+    color: var(--heading);
+    margin-bottom: 10px;
+  }
+  .layer-card p, .ops-card p, .midnight-copy p {
+    font: 15px/1.75 var(--sans);
+    color: var(--text);
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 0.92em;
+    color: var(--mint);
+    background: rgba(162, 241, 208, 0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .midnight-feature {
+    margin-bottom: 30px;
+    border-color: rgba(246, 213, 139, 0.4);
+    display: grid;
+    gap: 24px;
+  }
+  .midnight-copy h2 {
+    font: 700 32px/1.15 var(--display);
+    color: var(--heading);
+    margin: 10px 0 14px;
+  }
+  .midnight-copy p { max-width: 76ch; }
+  .midnight-copy p + p { margin-top: 12px; }
+  .midnight-shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .midnight-media {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    overflow: hidden;
+    background: #0a0710;
+    display: flex;
+    flex-direction: column;
+  }
+  .midnight-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+  }
+  .midnight-media figcaption {
+    padding: 12px 16px;
+    font: 13px/1.55 var(--sans);
+    color: var(--muted);
+  }
+
+  .ops-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .layers-grid, .midnight-shots, .ops-grid { grid-template-columns: 1fr; }
+    .page-head { padding: 24px; }
+  }
+</style>

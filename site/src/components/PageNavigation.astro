@@ -2,17 +2,58 @@
 const { title } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '');
 const atlas = path.startsWith('/system/atlas');
-const game = path.startsWith('/game');
+const myceliumSub = path.startsWith('/game/');
+const myceliumRoot = path === '/game';
+const gamesSub = path.startsWith('/games/');
+const levogyreSub = path.startsWith('/levogyre-os/');
 const element = path.startsWith('/system/') && !atlas;
-const parent = atlas ? {href:'/system/atlas',label:'Atlas'} : game ? {href:'/game',label:'Mycelium'} : element ? {href:'/system',label:'The System'} : null;
+const studioSub = path.startsWith('/studio/');
+
+type Crumb = { href: string; label: string };
+const crumbs: Crumb[] = [];
+if (atlas && path !== '/system/atlas') {
+  crumbs.push({ href: '/system', label: 'The System' });
+  crumbs.push({ href: '/system/atlas', label: 'Atlas' });
+} else if (element) {
+  crumbs.push({ href: '/system', label: 'The System' });
+} else if (myceliumRoot) {
+  crumbs.push({ href: '/games', label: 'Games' });
+} else if (myceliumSub) {
+  crumbs.push({ href: '/games', label: 'Games' });
+  crumbs.push({ href: '/game', label: 'Mycelium: Aftergrowth' });
+} else if (gamesSub) {
+  crumbs.push({ href: '/games', label: 'Games' });
+} else if (levogyreSub) {
+  crumbs.push({ href: '/levogyre-os', label: 'Levogyre OS' });
+} else if (studioSub) {
+  crumbs.push({ href: '/studio/', label: 'Studio' });
+}
 ---
-<nav class="page-trail" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>{parent && path !== parent.href && <><a href={parent.href}>{parent.label}</a><span aria-hidden="true">/</span></>}<span aria-current="page">{title}</span></nav>
+<nav class="page-trail" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  <span aria-hidden="true">/</span>
+  {crumbs.map((c) => (
+    <>
+      <a href={c.href}>{c.label}</a>
+      <span aria-hidden="true">/</span>
+    </>
+  ))}
+  <span aria-current="page">{title}</span>
+</nav>
 <nav class="section-jumps" aria-label="On this page" hidden><span>On this page</span></nav>
 <script>
-const jumps=document.querySelector('.section-jumps');
-const labels=Array.from(document.querySelectorAll('main.inner-page .section-label, main.inner-page .vol-title, main.inner-page .tool-center h2'));
-if(jumps && !document.querySelector('.atlas-shell, .manual-shell')) {
- labels.forEach((label,i)=> {const section=label.closest('section') || label.parentElement; if(!section)return; if(!section.id)section.id='page-section-'+i; const a=document.createElement('a');a.href='#'+section.id;a.textContent=label.textContent;jumps.append(a);});
- if(labels.length)jumps.removeAttribute('hidden');
+const jumps = document.querySelector('.section-jumps');
+const labels = Array.from(document.querySelectorAll('main.inner-page .section-label, main.inner-page .vol-title, main.inner-page .tool-center h2'));
+if (jumps && !document.querySelector('.atlas-shell, .manual-shell')) {
+  labels.forEach((label, i) => {
+    const section = label.closest('section') || label.parentElement;
+    if (!section) return;
+    if (!section.id) section.id = 'page-section-' + i;
+    const a = document.createElement('a');
+    a.href = '#' + section.id;
+    a.textContent = label.textContent;
+    jumps.append(a);
+  });
+  if (labels.length) jumps.removeAttribute('hidden');
 }
 </script>

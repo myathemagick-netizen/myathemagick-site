@@ -1,0 +1,283 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import LevogyreSubnav from '../../components/LevogyreSubnav.astro';
+import { cliCommands } from '../../data/levogyre-os';
+
+const groups = ['All', 'Sky & Cycles', 'Divination', 'Traditions', 'Ritual & Grimoire', 'System'] as const;
+---
+
+<Layout
+  title="26 Commands & TOML Grimoire · Levogyre OS"
+  description="Complete terminal command reference for Levogyre OS (TEMPLE): 26 CLI tools across sky cycles, divination, historical traditions, ritual journaling, and system control, backed by editable TOML grimoires."
+  ogImage="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/temple-01.png"
+>
+  <div class="lev-wrap">
+    <LevogyreSubnav active="commands" />
+
+    <header class="page-head">
+      <div class="kicker">04 / Levogyre OS · CLI &amp; Grimoire Data</div>
+      <h1>26 terminal commands &amp;<br /><em>hackable TOML grimoires</em></h1>
+      <p class="intro">
+        Every tool in Levogyre OS is installed into <code>~/.local/bin</code> and works identically on the Raspberry Pi desktop or over SSH from another computer—with every reading sealed against the current planetary hour and Moon.
+      </p>
+    </header>
+
+    <section class="cli-section">
+      <div class="filter-bar" role="tablist" aria-label="Filter commands by category">
+        {groups.map((g, idx) => (
+          <button
+            type="button"
+            class={`filter-btn ${idx === 0 ? 'active' : ''}`}
+            data-group={g}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {g} ({g === 'All' ? cliCommands.length : cliCommands.filter((c) => c.group === g).length})
+          </button>
+        ))}
+      </div>
+
+      <div class="cmd-grid" id="cmd-grid">
+        {cliCommands.map((item) => (
+          <article class="cmd-card" data-cmd-group={item.group}>
+            <div class="cmd-head">
+              <code>{item.cmd}</code>
+              <span class="cmd-group">{item.group}</span>
+            </div>
+            <p>{item.summary}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ssh-showcase">
+      <div class="section-label">In Action: Terminal &amp; Grimoire Gallery</div>
+      <h2>Same ritual engine in pure monospace</h2>
+      <div class="ssh-grid">
+        <figure class="ssh-card">
+          <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/repo/the-moment.png" alt="TEMPLE counsel command showing the current planetary hour, day ruler, Moon, and favored workings." loading="lazy" />
+          <figcaption><strong><code>counsel</code> · The Moment</strong> — Current hour, day ruler, Moon phase/sign, and what workings are favored right now.</figcaption>
+        </figure>
+        <figure class="ssh-card">
+          <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/repo/sigil.png" alt="TEMPLE sigil command tracing an intention on the kamea of Venus." loading="lazy" />
+          <figcaption><strong><code>sigil</code> · Kamea of Venus</strong> — Traces an intention across a planetary magic square and renders the sealed sigil.</figcaption>
+        </figure>
+        <figure class="ssh-card">
+          <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/repo/grimoire.png" alt="TEMPLE grim command showing the grimoire page for Venus." loading="lazy" />
+          <figcaption><strong><code>grim</code> · Cross-Linked Grimoire</strong> — Instant correspondence lookup (Venus shown) backed by plain editable TOML files.</figcaption>
+        </figure>
+        <figure class="ssh-card">
+          <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/repo/space-weather.png" alt="TEMPLE space command showing live NOAA space weather." loading="lazy" />
+          <figcaption><strong><code>space</code> · NOAA Space Weather</strong> — Live geomagnetic Kp index, solar wind speed, and flare activity feeding into timing scores.</figcaption>
+        </figure>
+        <figure class="ssh-card">
+          <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/repo/discordian.png" alt="TEMPLE discordian command showing Erisian holydays of the year." loading="lazy" />
+          <figcaption><strong><code>discordian</code> · Erisian Calendar</strong> — Today’s date, holydays of the year, and your Discordian birthday from the <em>Principia Discordia</em>.</figcaption>
+        </figure>
+        <figure class="ssh-card">
+          <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/temple-01.png" alt="TEMPLE Geomancy CLI casting four Mothers and shield figures." loading="lazy" />
+          <figcaption><strong><code>geomancy</code> · Mothers &amp; Shield (SSH)</strong> — Four Mothers cast from tapped marks, automatically sealed with the planetary hour and Moon.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="toml-panel design-panel">
+      <div class="toml-grid">
+        <div>
+          <div class="kicker">Hackable Data Architecture</div>
+          <h2>Plain TOML grimoires, zero lock-in</h2>
+          <p>
+            All correspondences—planets, elements, zodiac signs, Maya day signs, Alchemy, the 72 Goetic spirits, Dee’s 30 Aethyrs and 91 governors, Watchtowers, Discordian holydays, and orgone weights—live as plain human-readable TOML files inside <code>grimoire/</code>. Edit to taste, add your own pages with <code>grim</code>, and keep personal location/journal data cleanly separated in <code>~/.config/temple/config.toml</code>.
+          </p>
+        </div>
+        <pre class="install-snippet"><code># Personal settings (never committed)
+mkdir -p ~/.config/temple
+cp config.example.toml ~/.config/temple/config.toml
+$EDITOR ~/.config/temple/config.toml
+
+# Install commands &amp; desktop on Raspberry Pi OS Lite
+desktop/link.sh
+sudo desktop/install.sh</code></pre>
+      </div>
+    </section>
+
+    <div class="pager">
+      <a href="/levogyre-os/traditions" class="design-button">← The 9 Traditions</a>
+      <a href="/levogyre-os" class="design-button primary">Back to Levogyre OS Overview ↑</a>
+    </div>
+  </div>
+
+  <Footer />
+</Layout>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.cmd-card'));
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.group;
+      buttons.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      cards.forEach((card) => {
+        card.hidden = target !== 'All' && card.dataset.cmdGroup !== target;
+      });
+    });
+  });
+</script>
+
+<style>
+  .lev-wrap { padding: 12px 3% 48px; }
+  .page-head {
+    padding: 32px 36px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: radial-gradient(ellipse at top right, rgba(162, 241, 208, 0.12), transparent 60%), linear-gradient(135deg, #201525, #140c19);
+    margin-bottom: 26px;
+  }
+  .page-head h1 {
+    font: 700 clamp(32px, 3.8vw, 52px)/1.1 var(--display);
+    color: var(--heading);
+    margin: 12px 0 14px;
+  }
+  .page-head h1 em { font-style: italic; font-family: var(--serif); color: #f6d58b; }
+  .intro { font: 17px/1.75 var(--sans); color: var(--text); max-width: 70ch; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.92em;
+    color: var(--mint);
+    background: rgba(162, 241, 208, 0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .filter-btn {
+    padding: 8px 14px;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+    background: rgba(20, 12, 25, 0.8);
+    color: var(--muted);
+    font: 600 13px/1.3 var(--sans);
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .filter-btn:hover { color: var(--heading); border-color: var(--lavender); }
+  .filter-btn.active {
+    color: #140c19;
+    background: #f6d58b;
+    border-color: #f6d58b;
+  }
+
+  .cmd-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 42px;
+  }
+  .cmd-card {
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: linear-gradient(135deg, rgba(40, 27, 48, 0.65), rgba(20, 12, 25, 0.9));
+  }
+  .cmd-card[hidden] { display: none; }
+  .cmd-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .cmd-head code {
+    font-size: 15px;
+    font-weight: 600;
+    color: #f6d58b;
+    background: rgba(246, 213, 139, 0.1);
+    padding: 3px 9px;
+  }
+  .cmd-group {
+    font: 11px/1.3 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--lavender);
+  }
+  .cmd-card p {
+    font: 14px/1.65 var(--sans);
+    color: var(--text);
+  }
+
+  .ssh-showcase { margin-bottom: 40px; }
+  .ssh-showcase h2, .toml-panel h2 {
+    font: 700 clamp(24px, 2.6vw, 32px)/1.2 var(--display);
+    color: var(--heading);
+    margin: 8px 0 18px;
+  }
+  .ssh-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .ssh-card {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    overflow: hidden;
+    background: #0b0810;
+    display: flex;
+    flex-direction: column;
+  }
+  .ssh-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: contain;
+    background: #09060e;
+  }
+  .ssh-card figcaption {
+    padding: 14px 18px;
+    font: 14px/1.6 var(--sans);
+    color: var(--muted);
+  }
+  .ssh-card strong { color: var(--heading); }
+
+  .toml-panel { margin-bottom: 36px; }
+  .toml-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    gap: 26px;
+    align-items: center;
+  }
+  .toml-panel p { font: 15px/1.75 var(--sans); color: var(--text); }
+  .install-snippet {
+    padding: 20px;
+    border-radius: 7px;
+    border: 1px solid rgba(246, 213, 139, 0.3);
+    background: #0b0810;
+    overflow-x: auto;
+  }
+  .install-snippet code {
+    background: none;
+    padding: 0;
+    color: var(--mint);
+    font: 13px/1.7 var(--mono);
+  }
+
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .cmd-grid, .ssh-grid, .toml-grid { grid-template-columns: 1fr; }
+    .page-head { padding: 24px; }
+  }
+</style>

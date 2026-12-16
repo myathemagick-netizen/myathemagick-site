@@ -1,0 +1,283 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+
+const pillars = [
+  {
+    kicker: 'Territory & Network',
+    title: 'Contestable Roots & Linked Shift',
+    body: 'Planting a Root claims a site and severs your opponent’s Root. Controlling two adjacent Roots links them—letting ready organisms Shift between sites without resting. Hold all three Roots at turn start to trigger Underbloom.',
+  },
+  {
+    kicker: 'Unique Battlegrounds',
+    title: 'Illustrated Contested Sites',
+    body: 'Duels unfold across three active sites—such as Flooded Chapel, Bone Orchard, Fungal Observatory, Amber Reliquary, and Rot Crucible—each granting distinct passive bonuses to whoever controls its Root.',
+  },
+  {
+    kicker: 'Roguelite Run Mode',
+    title: '3-Boss Expedition & Mycelial Grafts',
+    body: 'Face three escalating occult bosses in a single Expedition across unlockable Depth tiers. Claim Blessings and permanently Graft fungal mutations onto cards in your run deck between stages.',
+  },
+  {
+    kicker: 'Multiplayer Architecture',
+    title: 'Local 2P Pass-and-Play & MatchProtocol',
+    body: 'Play locally against a friend with dynamic board-perspective flipping and a privacy handoff curtain—powered by a seeded, deterministic JSON command referee with SHA-256 desync hashing and fog-of-war views built for future online PvP.',
+  },
+];
+
+const gallery = [
+  {
+    src: 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/underbloom/duel-preview.jpg',
+    title: 'Live Duel Board',
+    caption: 'Hollow Cartographer vs. Veiled Acolyte across Flooded Chapel, Amber Reliquary, and Rot Crucible with fanned hand, Root links, and Spore Tend ritual.',
+  },
+  {
+    src: 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/underbloom/home-preview.jpg',
+    title: 'Title & Mode Select',
+    caption: 'Jump into Skirmishes, 3-Boss Expeditions, Local 2-Player Pass-and-Play, the Deck Builder, Shop, or Codex.',
+  },
+  {
+    src: 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/underbloom/deck-preview.jpg',
+    title: '20-Card Deck Builder',
+    caption: 'Drag-and-drop collection management across 3 saved deck slots with separated Godot card text over reusable organic copper-and-vine frames.',
+  },
+  {
+    src: 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/underbloom/pvp-board-preview.jpg',
+    title: 'Local 2P Pass-and-Play',
+    caption: 'Full board perspective flip for Player 1 vs. Player 2, backed by MatchProtocol command validation and fog-of-war projections.',
+  },
+  {
+    src: 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/underbloom/graft-preview.jpg',
+    title: 'Expedition Blessings & Grafts',
+    caption: 'After clearing an Expedition stage, select Blessings and graft mycelial upgrades onto cards in your active run.',
+  },
+  {
+    src: 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/underbloom/codex-preview.jpg',
+    title: 'Occult Codex & Milestones',
+    caption: 'Track lifetime chronicles, claim milestone rewards, and unlock card backs and hero portraits.',
+  },
+];
+---
+
+<Layout
+  title="Underbloom"
+  description="Underbloom is an occult mycelium tactical card duel built in Godot 4.7 featuring contestable Roots, 3-Boss Expeditions, Mycelial Grafts, and Local 2-Player Pass-and-Play."
+  ogImage="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/underbloom/duel-preview.jpg"
+>
+  <div class="showcase-wrap">
+    <section class="showcase-hero">
+      <div class="hero-copy">
+        <div class="kicker">Godot 4.7 · Occult Tactical Card Duel</div>
+        <h1>Underbloom</h1>
+        <p class="lead">
+          The Hollow Cartographer faces the Veiled Host across three living subterranean sites. Grow your mycelial network, contest Roots, and bend rites beneath the soil.
+        </p>
+        <div class="status-pills">
+          <span class="pill accent">● Playable Prototype</span>
+          <span class="pill">Solo Expedition + Local 2P</span>
+          <span class="pill">Deterministic PvP Protocol</span>
+        </div>
+      </div>
+      <div class="hero-frame">
+        <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/underbloom/duel-preview.jpg" alt="Underbloom live duel screen showing three contested sites and hand of cards." />
+      </div>
+    </section>
+
+    <section class="pillars-section">
+      <div class="section-label">How It Plays</div>
+      <h2>Strategy grown through roots</h2>
+      <div class="pillars-grid">
+        {pillars.map((p) => (
+          <article class="pillar-card">
+            <div class="pillar-kicker">{p.kicker}</div>
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="gallery-section">
+      <div class="section-label">In-Engine Captures</div>
+      <h2>Inside the current build</h2>
+      <p class="section-desc">
+        All screenshots below are rendered directly from the Godot 4.7 prototype with bespoke illustrated art, Earshot procedural sound effects, and live UI.
+      </p>
+      <div class="gallery-grid">
+        {gallery.map((item) => (
+          <figure class="gallery-card">
+            <img src={item.src} alt={item.title} loading="lazy" />
+            <figcaption>
+              <strong>{item.title}</strong>
+              <span>{item.caption}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="roadmap-panel design-panel">
+      <div class="kicker">Current Status & Next Horizon</div>
+      <h2>Built for local play today, networked PvP tomorrow</h2>
+      <p>
+        Underbloom runs locally as a complete solo & hotseat experience (with local progression, coin packs, cosmetics, and zero microtransactions). Its core rules engine is already decoupled into a seeded deterministic command bus with fog-of-war snapshots—ready for an online transport layer when multiplayer testing begins.
+      </p>
+      <div class="bottom-actions">
+        <a href="/games" class="design-button">← Back to all Games</a>
+        <a href="https://ko-fi.com/myathemagick" target="_blank" rel="noopener noreferrer" class="design-button primary">Follow & support on Ko-fi ↗</a>
+      </div>
+    </section>
+  </div>
+
+  <Footer />
+</Layout>
+
+<style>
+  .showcase-wrap {
+    padding: 20px 3% 48px;
+  }
+  .showcase-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+    gap: 32px;
+    align-items: center;
+    padding: 36px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: radial-gradient(ellipse at top right, rgba(162, 241, 208, 0.14), transparent 60%), linear-gradient(135deg, #201525, #120c18);
+  }
+  .showcase-hero h1 {
+    font: 700 clamp(38px, 4.5vw, 64px)/1.05 var(--display);
+    color: var(--heading);
+    margin: 14px 0 18px;
+    letter-spacing: 0.04em;
+  }
+  .lead {
+    font: 18px/1.75 var(--sans);
+    color: var(--text);
+    max-width: 44ch;
+  }
+  .status-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font: 12px/1.3 var(--mono);
+    color: var(--lavender);
+    background: rgba(20, 12, 25, 0.7);
+  }
+  .pill.accent {
+    border-color: var(--mint);
+    color: var(--mint);
+  }
+  .hero-frame {
+    border-radius: 7px;
+    overflow: hidden;
+    border: 1px solid rgba(162, 241, 208, 0.4);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+  .hero-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .pillars-section, .gallery-section {
+    margin-top: 48px;
+  }
+  .pillars-section h2, .gallery-section h2, .roadmap-panel h2 {
+    font: 700 clamp(26px, 2.8vw, 36px)/1.2 var(--display);
+    color: var(--heading);
+    margin: 10px 0 20px;
+  }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .pillar-card {
+    padding: 26px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: linear-gradient(135deg, rgba(40, 27, 48, 0.7), rgba(20, 12, 25, 0.85));
+  }
+  .pillar-kicker {
+    font: 11px/1.4 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--mint);
+    margin-bottom: 8px;
+  }
+  .pillar-card h3 {
+    font: 600 20px/1.35 var(--display);
+    color: var(--heading);
+    margin-bottom: 10px;
+  }
+  .pillar-card p {
+    font: 15px/1.75 var(--sans);
+    color: var(--text);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .gallery-card {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--panel);
+  }
+  .gallery-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    background: #0d0912;
+  }
+  .gallery-card figcaption {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .gallery-card strong {
+    font: 600 17px/1.3 var(--display);
+    color: var(--heading);
+  }
+  .gallery-card span {
+    font: 14px/1.6 var(--sans);
+    color: var(--muted);
+  }
+
+  .roadmap-panel {
+    margin-top: 48px;
+  }
+  .roadmap-panel p {
+    font: 16px/1.8 var(--sans);
+    color: var(--text);
+    max-width: 72ch;
+    margin-bottom: 24px;
+  }
+  .bottom-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .showcase-hero, .pillars-grid, .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+    .showcase-hero {
+      padding: 24px;
+    }
+  }
+</style>

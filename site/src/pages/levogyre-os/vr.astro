@@ -1,0 +1,351 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import LevogyreSubnav from '../../components/LevogyreSubnav.astro';
+import { vrRooms } from '../../data/levogyre-os';
+
+const hallRoom = vrRooms.find((r) => r.route === '/hall/');
+const coreRooms = vrRooms.filter((r) => r.category === 'Core Sanctuary' && r.route !== '/hall/');
+const illustratedTradRooms = vrRooms.filter((r) => r.category === 'Primary-Source Tradition' && r.image);
+const textTradRooms = vrRooms.filter((r) => r.category === 'Primary-Source Tradition' && !r.image);
+---
+
+<Layout
+  title="12 VR Rooms & The Hall · Levogyre OS"
+  description="Twelve WebXR VR rooms served directly from your Raspberry Pi to Meta Quest at https://<pi>:7777/, connected by The Hall VR hub with glowing hour-reactive doors, Piper narration, and automatic journal write-back."
+  ogImage="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/hall-main.jpg"
+>
+  <div class="lev-wrap">
+    <LevogyreSubnav active="vr" />
+
+    <header class="page-head">
+      <div class="kicker">02 / Levogyre OS · Meta Quest WebXR</div>
+      <h1>12 VR rooms connected by<br /><em>The Hall</em></h1>
+      <p class="intro">
+        Open <code>https://&lt;pi&gt;:7777/hall/</code> in the Meta Quest browser—no sideloading, no cloud account, no app install. Step into a round central hub to move seamlessly across every VR experience, with diegetic lectern books, live sky timing, on-device <strong>Piper</strong> speech synthesis, and automatic write-back to your Pi’s ritual journal.
+      </p>
+    </header>
+
+    {hallRoom && (
+      <section class="hall-feature design-panel" id="hall">
+        <div class="hall-grid">
+          <div>
+            <div class="hall-top">
+              <span class="route-pill inline">{hallRoom.route}</span>
+              <span class="vr-tag">Central VR Hub · Door to Every Room</span>
+            </div>
+            <h2>{hallRoom.name}</h2>
+            <p class="hall-summary">{hallRoom.summary}</p>
+          </div>
+          <div class="hall-mechanics">
+            <div class="mech-row"><strong>Planetary Fire:</strong> Central hearth burns in the colour of the current planetary hour beneath live date, Moon, Tzolk’in, pillar, and Discordian readouts.</div>
+            <div class="mech-row"><strong>Glowing Hourly Doors:</strong> Doors illuminate automatically when their room has active hourly data (allowed Goetia ranks, hour’s Sephirah, Heptameron angel, or sovereign hexagram).</div>
+            <div class="mech-row"><strong>Seamless Room-to-Room Travel:</strong> Shared <code>way.js</code> places <strong>⌂ the hall</strong> on your VR controller and uses WebXR <code>sessiongranted</code> to move cleanly between rooms—plus a clean <code>?list</code> link page in non-VR browsers.</div>
+          </div>
+        </div>
+        <div class="hall-gallery">
+          <figure class="hall-shot">
+            <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/hall-main.jpg" alt="Meta Quest capture inside The Hall showing the Mars-hour red overhead almanac, glowing planetary fire, and doorways to The Reading Table, Virtual Rites, and The Chamber." loading="eager" />
+            <figcaption>Quest capture · Live overhead almanac (Mars hour, Moon in Pisces, Tzolk’in, Discordian), glowing central fire, and active doors</figcaption>
+          </figure>
+          <figure class="hall-shot">
+            <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/hall-doors.jpg" alt="Meta Quest capture looking across the curved rotunda doorways of The Hall: The Runes, The Counting Table showing the month's sovereign hexagram, The Reading Table, and Virtual Rites." loading="lazy" />
+            <figcaption>Quest capture · Curved rotunda doors to The Runes, The Counting Table (with this month’s sovereign hexagram), The Reading Table &amp; Virtual Rites</figcaption>
+          </figure>
+        </div>
+      </section>
+    )}
+
+    <section class="rooms-section">
+      <div class="section-label">Core Sanctuaries</div>
+      <h2>The Chamber &amp; Pi-Synced Virtual Rites</h2>
+      <div class="core-grid">
+        {coreRooms.map((room) => (
+          <article class="room-card featured">
+            {room.image && (
+              <div class="room-media">
+                <img src={room.image} alt={room.alt ?? room.name} loading="lazy" />
+                <span class="route-pill">{room.route}</span>
+              </div>
+            )}
+            <div class="room-copy">
+              <h3>{room.name}</h3>
+              <p>{room.summary}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="rooms-section">
+      <div class="section-label">Primary-Source Tradition Rooms</div>
+      <h2>Nine historical working spaces</h2>
+      <p class="section-desc">
+        Each room translates a primary historical manual into interactive spatial practice—physical gestures, lecterns, seals, sand, yarrow stalks, staves, and cards.
+      </p>
+      <div class="trad-rooms-grid">
+        {illustratedTradRooms.map((room) => (
+          <article class="room-card has-img">
+            <div class="room-media">
+              <img src={room.image} alt={room.alt ?? room.name} loading="lazy" />
+              <span class="route-pill">{room.route}</span>
+            </div>
+            <div class="room-copy">
+              <h3>{room.name}</h3>
+              <p>{room.summary}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      {textTradRooms.length > 0 && (
+        <div class="trad-rooms-grid compact">
+          {textTradRooms.map((room) => (
+            <article class="room-card text-only">
+              <div class="room-head-bar">
+                <span class="route-pill inline">{room.route}</span>
+                <span class="vr-tag">WebXR Room</span>
+              </div>
+              <div class="room-copy">
+                <h3>{room.name}</h3>
+                <p>{room.summary}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+
+    <section class="piper-note design-panel">
+      <div class="vr-arch-grid">
+        <div>
+          <div class="kicker">Designed for Real Rooms &amp; Any Screen</div>
+          <h3>VR Headset <em>or</em> Desktop Browser</h3>
+          <p>
+            Every room works inside the Meta Quest browser <strong>and</strong> on an ordinary PC screen with mouse and keyboard (<code>W A S D</code> walk, drag or <code>Q / E</code> turn, click to pick up or read). All rooms are built for small physical spaces—playable standing still or seated.
+          </p>
+        </div>
+        <div>
+          <div class="kicker">Scriptable Rites · Zero Engine Code</div>
+          <h3>Author Your Own in <em>JSON or TOML</em></h3>
+          <p>
+            Virtual Rites runs plain <a href="https://github.com/myathemagick-netizen/virtual-rites/blob/main/docs/ritual-markup.md" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:underline;"><code>virtual-rites/1</code> JSON</a> files—five ritual phases, 3D visual &amp; sound/haptic actions, and live <code>&#123;intent&#125;</code> / <code>&#123;hour&#125;</code> placeholders. On Levogyre OS, write them in clean TOML and run <code>rite check</code> &amp; <code>rite publish</code> to appear on the headset on its next reload.
+          </p>
+        </div>
+        <div>
+          <div class="kicker">Local Voice &amp; VR Journaling</div>
+          <h3>On-Device Piper + Board of Words</h3>
+          <p>
+            Because headset browsers lack reliable speech voices, <strong>Piper</strong> runs directly on the Pi to speak Enochian Calls, emblems, and guidance aloud when you point at text. Since typing in VR is clunky, every room ends by turning its lectern into a <strong>board of words</strong>—pick up to six to seal straight into your Pi journal (or choose <em>write more on the Pi</em> via <code>rite writeup</code> for a real keyboard).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="pager">
+      <a href="/levogyre-os/desktop" class="design-button">← Desktop &amp; Midnight</a>
+      <a href="/levogyre-os/traditions" class="design-button primary">Next: The 9 Traditions →</a>
+    </div>
+  </div>
+
+  <Footer />
+</Layout>
+
+<style>
+  .lev-wrap { padding: 12px 3% 48px; }
+  .page-head {
+    padding: 32px 36px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: radial-gradient(ellipse at top right, rgba(162, 241, 208, 0.12), transparent 60%), linear-gradient(135deg, #201525, #140c19);
+    margin-bottom: 32px;
+  }
+  .page-head h1 {
+    font: 700 clamp(32px, 3.8vw, 52px)/1.1 var(--display);
+    color: var(--heading);
+    margin: 12px 0 14px;
+  }
+  .page-head h1 em { font-style: italic; font-family: var(--serif); color: #f6d58b; }
+  .intro { font: 17px/1.75 var(--sans); color: var(--text); max-width: 70ch; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.92em;
+    color: var(--mint);
+    background: rgba(162, 241, 208, 0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .rooms-section { margin-bottom: 40px; }
+  .hall-feature {
+    margin-bottom: 36px;
+    border-color: rgba(246, 213, 139, 0.5);
+    background: radial-gradient(ellipse at 25% 15%, rgba(246, 213, 139, 0.14), transparent 55%), linear-gradient(135deg, rgba(40, 27, 48, 0.8), rgba(16, 10, 22, 0.94));
+  }
+  .hall-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .hall-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .hall-feature h2 {
+    font: 700 clamp(26px, 2.8vw, 36px)/1.15 var(--display);
+    color: var(--heading);
+    margin: 0 0 12px;
+  }
+  .hall-summary {
+    font: 15px/1.75 var(--sans);
+    color: var(--text);
+  }
+  .hall-mechanics {
+    display: grid;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: rgba(12, 8, 18, 0.78);
+  }
+  .mech-row {
+    font: 14px/1.65 var(--sans);
+    color: var(--muted);
+  }
+  .mech-row strong { color: #f6d58b; }
+  .hall-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(246, 213, 139, 0.22);
+  }
+  .hall-shot {
+    margin: 0;
+    border: 1px solid rgba(246, 213, 139, 0.35);
+    border-radius: 7px;
+    overflow: hidden;
+    background: #08050d;
+  }
+  .hall-shot img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+  }
+  .hall-shot figcaption {
+    padding: 10px 14px;
+    font: 11px/1.55 var(--mono);
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    border-top: 1px solid rgba(246, 213, 139, 0.16);
+  }
+  .rooms-section h2 {
+    font: 700 clamp(24px, 2.6vw, 34px)/1.2 var(--display);
+    color: var(--heading);
+    margin: 8px 0 16px;
+  }
+  .core-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .trad-rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+  }
+  .room-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(40, 27, 48, 0.72), rgba(20, 12, 25, 0.92));
+  }
+  .room-card.featured {
+    border-color: rgba(246, 213, 139, 0.4);
+  }
+  .room-media {
+    position: relative;
+    background: #0a0710;
+  }
+  .room-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+  }
+  .route-pill {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(14, 9, 20, 0.88);
+    border: 1px solid rgba(246, 213, 139, 0.5);
+    color: #f6d58b;
+    font: 12px/1.3 var(--mono);
+  }
+  .room-head-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px 0;
+  }
+  .route-pill.inline { position: static; }
+  .vr-tag {
+    font: 11px/1.3 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--mint);
+  }
+  .room-copy {
+    padding: 20px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .room-copy h3 {
+    font: 700 21px/1.3 var(--display);
+    color: var(--heading);
+  }
+  .room-copy p {
+    font: 15px/1.7 var(--sans);
+    color: var(--text);
+  }
+
+  .piper-note { margin-bottom: 34px; }
+  .vr-arch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .piper-note h3 {
+    font: 700 22px/1.25 var(--display);
+    color: var(--heading);
+    margin: 8px 0 12px;
+  }
+  .piper-note h3 em { font-style: italic; font-family: var(--serif); color: #f6d58b; }
+  .piper-note p {
+    font: 15px/1.75 var(--sans);
+    color: var(--text);
+  }
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  @media (max-width: 960px) {
+    .hall-grid, .hall-gallery, .core-grid, .trad-rooms-grid, .vr-arch-grid { grid-template-columns: 1fr; }
+    .page-head { padding: 24px; }
+  }
+</style>

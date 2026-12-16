@@ -1,0 +1,329 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+
+const flagshipGames = [
+  {
+    id: 'mycelium',
+    title: 'Mycelium: Aftergrowth',
+    status: 'Active Development · Alpha 623+',
+    engine: 'Godot 4.7 · Voxel Survival',
+    href: '/game',
+    cta: 'Explore Mycelium →',
+    image: 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/mycelium/aftergrowth-wild.jpg',
+    alt: 'Mycelium: Aftergrowth voxel world after the December visual overhaul with water depth absorption, AgX lighting, and fungal shoreline.',
+    summary:
+      "What's left behind, and what grows back. A voxel survival game set in the aftermath of collapse where mycelium acts as an indifferent planetary process—not an enemy faction. Scavenge ruins, reverse-engineer what remains, befriend strain-folk, and build across reclaimed biomes.",
+    highlights: [
+      'Dec 2026 visual overhaul: AgX lighting, water depth/foam, organic trees & wind sway',
+      'Boilerplate & Verdigris UI pass with custom typography & 9-patch textures',
+      '127 refreshed creatures & strain-folk NPCs + 65 Bestiary entries',
+      '250+ automated headless tests · Devlog 569',
+    ],
+  },
+  {
+    id: 'underbloom',
+    title: 'Underbloom',
+    status: 'Playable Prototype · Local Solo & 2P',
+    engine: 'Godot 4.7 · Occult Tactical Card Duel',
+    href: '/games/underbloom',
+    cta: 'Explore Underbloom →',
+    image: 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/underbloom/duel-preview.jpg',
+    alt: 'Underbloom card duel match screen showing Flooded Chapel, Amber Reliquary, and Rot Crucible sites with illustrated cards and heroes.',
+    summary:
+      'An occult mycelium card duel between the Hollow Cartographer and the Veiled Host across three contested sites. Plant and sever Roots, shift organisms along linked mycelial networks, conquer 3-Boss Expeditions with Mycelial Grafts, or challenge a friend in Local 2-Player Pass-and-Play.',
+    highlights: [
+      'Contestable Roots, Linked Shift, and 3-site Underbloom triggers',
+      '3-Boss Expedition gauntlet with Depth tiers, Blessings & Mycelial Grafts',
+      'Deck Builder (3 slots), Codex milestones, local Shop & Earshot audio',
+      'Local 2P Pass-and-Play powered by deterministic MatchProtocol (PvP-ready)',
+    ],
+  },
+  {
+    id: 'ascension-wars',
+    title: 'Ascension Wars',
+    status: 'Early Prototype · 20-Year Worldbuilding',
+    engine: 'Unity · Modern Occult MMORPG',
+    href: '/games/ascension-wars',
+    cta: 'Explore Ascension Wars →',
+    image: 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/ascension-wars/aw-planetarium.jpg',
+    alt: 'Ascension Wars Unity prototype inside The Meridian Planetarium of Aleph Astra beneath the starry dome and Star Projector.',
+    summary:
+      'A modern-setting occult and conspiracy MMORPG twenty years in the making—built around unmistakable class silhouettes, class-locked gear, earned levels, distinct sect sanctuaries, and shared urban hubs stretching out to frontier towns like Hollow Junction.',
+    highlights: [
+      '2 Factions × 9 Sects × 6 Subsects scoped to playable vertical-slice archetypes',
+      'Distinct sect sanctuaries: Meridian Planetarium, Still Point Dojo, Print Shop, Knights Hall & Antiquities Vault',
+      'Readable class identity & stances: Aleph Astra, Monk, Apple Corps, Knight Crusader, Collector, Mad Scientist',
+      'Shared modern common areas (City Hall, subway lines, dockyards), mission instances like The Exchange, & Hollow Junction',
+    ],
+  },
+];
+
+const addons = [
+  {
+    name: 'Solo Compass',
+    version: 'v0.6.1 · Retail 12.1.7',
+    desc: 'Session planner and goal tracker for solo World of Warcraft players (/sc). Pick from 18 interests and a 15, 30, or 60-minute window to get a curated 3-card shortlist with waypoints and automatic completion tracking.',
+    url: 'https://github.com/myathemagick-netizen/solo-compass',
+  },
+  {
+    name: 'Tame Helper',
+    version: 'Hunter Utility · MIT',
+    desc: 'Type /tamehelp to see which pet families (including Beast Mastery exotic families and tome/quest unlocks) your Hunter can currently tame.',
+    url: 'https://github.com/myathemagick-netizen/tame-helper',
+  },
+  {
+    name: 'Polymorph Helper',
+    version: 'Mage Utility · Helper Suite',
+    desc: 'Type /polyhelp for a color-coded checklist of all 11 obtainable Polymorph variants with hoverable tome links, faction flags, seasonal warnings, and trainer hints.',
+    url: 'https://github.com/myathemagick-netizen/polymorph-helper',
+  },
+];
+---
+
+<Layout
+  title="Games"
+  description="Original metaphysical games and open-source World of Warcraft addons from Myathe Magick: Mycelium: Aftergrowth, Underbloom, Ascension Wars, and Solo Compass."
+  ogImage="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/underbloom/duel-preview.jpg"
+>
+  <div class="page-header">
+    <div class="eyebrow">Games & Worlds</div>
+    <h1>Metaphysical systems<br /><em>you can play</em></h1>
+    <p class="intro">
+      From voxel ruins reclaimed by living mycelium to occult tactical duels, modern conspiracy MMORPG prototypes, and open-source game utilities.
+    </p>
+  </div>
+
+  <section class="games-section">
+    <div class="section-label">Original Games</div>
+    <div class="games-stack">
+      {flagshipGames.map((game) => (
+        <article class="game-feature" id={game.id}>
+          <a href={game.href} class="game-media">
+            <img src={game.image} alt={game.alt} loading="lazy" />
+            <span class="game-badge">{game.status}</span>
+          </a>
+          <div class="game-body">
+            <div class="game-engine">{game.engine}</div>
+            <h2><a href={game.href}>{game.title}</a></h2>
+            <p class="game-summary">{game.summary}</p>
+            <ul class="game-highlights">
+              {game.highlights.map((h) => <li>{h}</li>)}
+            </ul>
+            <div class="game-actions">
+              <a href={game.href} class="design-button primary">{game.cta}</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="addons-section">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Open-Source Addons</div>
+        <h2 class="addons-heading">World of Warcraft Utilities</h2>
+      </div>
+      <a href="https://github.com/myathemagick-netizen?tab=repositories" target="_blank" rel="noopener noreferrer" class="section-more">
+        All repositories on GitHub ↗
+      </a>
+    </div>
+    <p class="section-desc">
+      Lightweight Lua addons built for solo players and collectors, packaged with automated GitHub Releases.
+    </p>
+    <div class="addons-grid">
+      {addons.map((addon) => (
+        <a href={addon.url} target="_blank" rel="noopener noreferrer" class="addon-card">
+          <div class="addon-version">{addon.version}</div>
+          <div class="addon-name">{addon.name}</div>
+          <p class="addon-desc">{addon.desc}</p>
+          <div class="addon-link">View on GitHub ↗</div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
+
+<style>
+  .games-section, .addons-section {
+    padding: 24px 3% 44px;
+  }
+  .games-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 20px;
+  }
+  .game-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(40, 27, 48, 0.8), rgba(20, 12, 25, 0.92));
+    transition: border-color 0.2s;
+  }
+  .game-feature:hover {
+    border-color: var(--mint);
+  }
+  .game-media {
+    position: relative;
+    display: block;
+    background: #0d0912;
+    min-height: 320px;
+    overflow: hidden;
+  }
+  .game-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .game-feature:hover .game-media img {
+    transform: scale(1.02);
+  }
+  .game-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 6px 12px;
+    border-radius: 5px;
+    background: rgba(20, 12, 25, 0.88);
+    border: 1px solid var(--mint);
+    color: var(--mint);
+    font: 600 11px/1.3 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .game-body {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+  .game-engine {
+    font: 12px/1.4 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lavender);
+  }
+  .game-body h2 {
+    font: 700 clamp(26px, 2.6vw, 36px)/1.15 var(--display);
+    color: var(--heading);
+    letter-spacing: 0.02em;
+  }
+  .game-body h2 a:hover {
+    color: var(--mint);
+  }
+  .game-summary {
+    font: 16px/1.75 var(--sans);
+    color: var(--text);
+  }
+  .game-highlights {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    margin: 4px 0 8px;
+  }
+  .game-highlights li {
+    font: 14px/1.55 var(--sans);
+    color: var(--muted);
+    padding-left: 18px;
+    position: relative;
+  }
+  .game-highlights li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--coral);
+    font-size: 11px;
+    top: 2px;
+  }
+  .game-actions {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .addons-section {
+    border-top: 1px solid rgba(139, 92, 246, 0.12);
+    padding-top: 40px;
+  }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .addons-heading {
+    font: 700 clamp(24px, 2.4vw, 32px)/1.2 var(--display);
+    color: var(--heading);
+    margin-top: 8px;
+  }
+  .addons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+  }
+  .addon-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: linear-gradient(135deg, rgba(40, 27, 48, 0.7), rgba(27, 18, 33, 0.9));
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .addon-card:hover {
+    border-color: var(--mint);
+    background: #2b1d33;
+  }
+  .addon-version {
+    font: 11px/1.4 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--lavender);
+  }
+  .addon-name {
+    font: 700 21px/1.3 var(--display);
+    color: var(--heading);
+  }
+  .addon-desc {
+    font: 15px/1.7 var(--sans);
+    color: var(--text);
+    flex: 1;
+  }
+  .addon-link {
+    font: 600 14px/1.4 var(--sans);
+    color: var(--mint);
+    margin-top: 6px;
+  }
+
+  @media (max-width: 960px) {
+    .game-feature {
+      grid-template-columns: 1fr;
+    }
+    .game-media {
+      min-height: 240px;
+      aspect-ratio: 16/10;
+    }
+    .addons-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .game-body {
+      padding: 22px;
+    }
+  }
+</style>

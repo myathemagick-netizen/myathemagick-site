@@ -395,38 +395,96 @@
         "alt": "Vines returning to an industrial catwalk",
         "kind": "game_screenshot"
       }
+    },
+    {
+      "title": "Weather, radiation & cartography",
+      "text": "Dynamic rain, snow, barometers, Geiger counters, and hand-mapped cartography turn reading the world into an active survival skill.",
+      "image": {
+        "src": "https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/mycelium/aftergrowth-wild-wide.jpg",
+        "alt": "Wide view of reclaimed voxel terrain under overcast skies and atmospheric fog",
+        "kind": "game_screenshot"
+      }
+    },
+    {
+      "title": "Automation & work-order stations",
+      "text": "Progress from hand tools to Saw Benches, Stone Saws, Copying Machines, Printing Presses, linked crates, and conveyor belts.",
+      "image": {
+        "src": "https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/mycelium/aftergrowth-street.jpg",
+        "alt": "Overgrown town street and salvaged industrial workshop structures",
+        "kind": "game_screenshot"
+      }
+    },
+    {
+      "title": "Strain-folk & a 65-entry Bestiary",
+      "text": "Encounter strain-aligned residents, talk and take on jobs, brew fungal infusions, and record 127 creatures and folk in your Bestiary.",
+      "image": {
+        "src": "https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/mycelium/bestiary-sheet.jpg",
+        "alt": "Updated Bestiary portrait sheet showing creatures and strain-folk from Mycelium: Aftergrowth",
+        "kind": "game_screenshot"
+      }
     }
   ],
   "future": [
     {
-      "title": "Weather",
-      "text": "Rain, storms, and changing weather are planned; they are not playable yet.",
-      "status": "planned"
-    },
-    {
-      "title": "Combat & encounters",
-      "text": "Combat, weapons, and a wider range of creature encounters remain planned work.",
-      "status": "planned"
-    },
-    {
       "title": "Ritual & enchantment",
-      "text": "Ritual magick and enchantment are planned beyond the mushroom brews currently being explored.",
+      "text": "Deeper ritual magick and enchantment systems expanding beyond the current fungal brewing and research systems.",
       "status": "planned"
     },
     {
-      "title": "A deeper fungal network",
-      "text": "Strain affinity and fungal transport through Root Lines are concepts. Their shape may change, and they may never be built.",
-      "status": "concept"
+      "title": "Root Lines & fungal transport",
+      "text": "Living hybrid transit networks grown through the mycelium—requiring ongoing tending rather than one-time construction.",
+      "status": "planned"
     },
     {
-      "title": "A world with other people",
-      "text": "Repopulation and strain-aligned allies are concepts, rather than existing NPC systems.",
+      "title": "World streaming & performance",
+      "text": "Faster chunk loading, smoother long-distance travel, and ongoing balance passes across all 250+ automated test scenarios.",
+      "status": "planned"
+    },
+    {
+      "title": "Public playtest & release roadmap",
+      "text": "Packaging a verified public alpha preview once core visual polish, onboarding, and world-streaming milestones settle.",
       "status": "concept"
     }
   ],
   "updates": [
     {
-      "title": "The desert takes shape",
+      "title": "Lighting, sky, and water overhaul (Dec 2026)",
+      "text": "Switched to AgX tonemapping, upgraded procedural clouds and dawn/dusk sun scatter, replaced tiled water waves with depth-absorbing water and animated shoreline foam, and added per-material block roughness across ruins and foliage.",
+      "image": {
+        "src": "https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/mycelium/aftergrowth-wild.jpg",
+        "alt": "Mycelium: Aftergrowth shoreline after the December lighting and water overhaul",
+        "kind": "game_screenshot"
+      }
+    },
+    {
+      "title": "Organic trees and root-anchored wind sway (Dec 2026)",
+      "text": "Rebuilt broadleaf canopies into fuller asymmetrical domes with tucked boughs, upgraded pines to 3-layer conifer whorls, and added shader wind sway that keeps plant roots and wall vines firmly anchored.",
+      "image": {
+        "src": "https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/mycelium/compare-trees.jpg",
+        "alt": "Before-and-after tree canopy silhouette and foliage comparison in Godot",
+        "kind": "game_screenshot"
+      }
+    },
+    {
+      "title": "127 creatures, strain-folk & Bestiary portraits (Dec 2026)",
+      "text": "Refreshed materials and shading across all 127 creatures and strain-folk NPCs and re-rendered all 65 in-game Bestiary portraits.",
+      "image": {
+        "src": "https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/mycelium/bestiary-sheet.jpg",
+        "alt": "Refreshed Bestiary portrait sheet from December 2026",
+        "kind": "game_screenshot"
+      }
+    },
+    {
+      "title": "Boilerplate & Verdigris UI overhaul (Dec 2026 · Devlog 569)",
+      "text": "Replaced placeholder panels with a unified hammered-iron, oxidized-copper, and verdigris 9-patch interface paired with dynamic typography across the HUD, Journal, Stations, and Settings.",
+      "image": {
+        "src": "https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/mycelium/aftergrowth-town.jpg",
+        "alt": "Aerial view of overgrown town ruins in Mycelium: Aftergrowth",
+        "kind": "game_screenshot"
+      }
+    },
+    {
+      "title": "The desert takes shape (Oct 2026)",
       "text": "Recent work built out the Glass Desert: glass-covered ground, a distinctive sky, heat shimmer, and scattered roadside landmarks. The image shows the developing landscape, whose balance is still experimental.",
       "image": {
         "src": "https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/game-preview/game/screenshots__2026-10-08__desert_blackglass_close.jpg",

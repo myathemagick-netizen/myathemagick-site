@@ -1,0 +1,295 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import LevogyreSubnav from '../../components/LevogyreSubnav.astro';
+import { levogyreSections } from '../../data/levogyre-os';
+
+const stats = [
+  { num: '9', label: 'Primary-source traditions (1591–1912)' },
+  { num: '12', label: 'Quest VR rooms linked by The Hall' },
+  { num: '26', label: 'Terminal & SSH commands' },
+  { num: '7', label: 'Calendars + NOAA space weather & biorhythms' },
+];
+---
+
+<Layout
+  title="Levogyre OS (TEMPLE)"
+  description="Levogyre OS (working title TEMPLE) is a Raspberry Pi cybermagick desktop, 26-command CLI toolkit, 9 primary-source traditions, and 12 Quest VR rooms linked by The Hall over WebXR."
+  ogImage="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/temple-08.jpg"
+>
+  <div class="lev-wrap">
+    <LevogyreSubnav active="overview" />
+
+    <section class="lev-hero">
+      <div class="hero-copy">
+        <div class="kicker">✶ Working Title: TEMPLE · Release Name: levogyre-os</div>
+        <h1>The sky runs<br /><em>through all of it.</em></h1>
+        <p class="lead">
+          A magick-themed Linux desktop, terminal toolkit, primary-source grimoire, and WebXR VR sanctuary for Raspberry Pi OS Lite. Planetary hours, Moon phases, seven calendars, and NOAA space weather govern the entire machine—sealing every reading and journal entry with the moment it was made.
+        </p>
+        <div class="hero-badges">
+          <span class="badge gold">● Private Dev Build · AGPL-3.0</span>
+          <span class="badge">Raspberry Pi OS Lite</span>
+          <span class="badge">Meta Quest WebXR (No App Install)</span>
+          <span class="badge">On-Device Piper Voice</span>
+        </div>
+        <div class="hero-actions">
+          <a href="/levogyre-os/vr" class="design-button primary">Step into The Hall &amp; 12 VR Rooms →</a>
+          <a href="/levogyre-os/traditions" class="design-button">Explore the 9 Traditions →</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/temple-08.jpg" alt="The Chamber of Wheels in VR showing orbiting Maya Tzolkin wheel, biorhythms, Moon phases, and planetary hours." />
+        <div class="hero-caption">The Chamber of Wheels (/chamber/) · Live cycles turning around you in WebXR</div>
+      </div>
+    </section>
+
+    <section class="lev-stats" aria-label="Levogyre OS at a glance">
+      {stats.map((s) => (
+        <div class="stat-tile">
+          <div class="stat-num">{s.num}</div>
+          <div class="stat-label">{s.label}</div>
+        </div>
+      ))}
+    </section>
+
+    <section class="lev-directory" aria-labelledby="dir-heading">
+      <div class="section-label">Explore Levogyre OS</div>
+      <h2 id="dir-heading">Four layers of one living system</h2>
+      <p class="section-desc">
+        Every tool works both on the desktop and over SSH—and every VR room is served straight from the Raspberry Pi to your headset browser at <code>https://&lt;pi&gt;:7777/</code>.
+      </p>
+      <div class="dir-grid">
+        {levogyreSections.map((sec) => (
+          <a href={sec.href} class="dir-card">
+            <div class="dir-media">
+              <img src={sec.image} alt={sec.alt} loading="lazy" />
+            </div>
+            <div class="dir-copy">
+              <div class="dir-kicker">{sec.kicker}</div>
+              <h3>{sec.title}</h3>
+              <p>{sec.description}</p>
+              <span class="dir-link">Explore section →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="lev-principles design-panel">
+      <div class="principles-grid">
+        <div>
+          <div class="kicker">Provenance &amp; Design Ethos</div>
+          <h2>Primary texts first. Transparent additions.</h2>
+          <p>
+            Each of the nine traditions is drawn from named public-domain historical editions (1591–1912)—Agrippa, Cattan, John Dee’s 1659 <em>True &amp; Faithful Relation</em>, Michael Maier, <em>Splendor Solis</em>, James Legge, A. E. Waite, and Tacitus. Wherever TEMPLE adds its own colour, keyword, or modern correspondence, it explicitly labels it as its own.
+          </p>
+          <p style="margin-top:14px;color:var(--lavender);">
+            <em>“You don’t need to believe anything to use the rooms. You can treat them as a museum, a rehearsal, a meditation, or a working.”</em> — from <code>docs/guide.md</code>
+          </p>
+        </div>
+        <div class="arch-box">
+          <div class="arch-row"><strong>Personal Privacy:</strong> All personal config lives in <code>~/.config/temple/config.toml</code>; journals and sigils stay strictly local in <code>data/</code>.</div>
+          <div class="arch-row"><strong>Paired Devices:</strong> Meta Quest headsets and the <code>temple-familiar</code> phone companion sync schedules and write workings straight back to your Pi journal.</div>
+          <div class="arch-row"><strong>Open Licensing:</strong> Released under <strong>AGPL-3.0</strong> (with Three.js &amp; Astronomy Engine under MIT, Piper under GPL-3.0+, and RiVViT epoch data under CC BY-NC-SA 4.0).</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <Footer />
+</Layout>
+
+<style>
+  .lev-wrap { padding: 12px 3% 48px; }
+  .lev-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+    gap: 32px;
+    align-items: center;
+    padding: 36px;
+    border: 1px solid rgba(246, 213, 139, 0.35);
+    border-radius: 8px;
+    background:
+      radial-gradient(ellipse at top right, rgba(246, 213, 139, 0.12), transparent 55%),
+      linear-gradient(135deg, #1d1226, #100916);
+  }
+  .lev-hero h1 {
+    font: 700 clamp(36px, 4.2vw, 58px)/1.08 var(--display);
+    color: var(--heading);
+    margin: 14px 0 18px;
+  }
+  .lev-hero h1 em {
+    font-style: italic;
+    font-family: var(--serif);
+    color: #f6d58b;
+  }
+  .lead {
+    font: 17px/1.75 var(--sans);
+    color: var(--text);
+    max-width: 48ch;
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0;
+  }
+  .badge {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font: 11px/1.3 var(--mono);
+    color: var(--lavender);
+    background: rgba(14, 9, 20, 0.75);
+  }
+  .badge.gold {
+    border-color: rgba(246, 213, 139, 0.55);
+    color: #f6d58b;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .hero-visual {
+    border: 1px solid rgba(246, 213, 139, 0.4);
+    border-radius: 7px;
+    overflow: hidden;
+    background: #0a0710;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+  }
+  .hero-visual img { display: block; width: 100%; height: auto; }
+  .hero-caption {
+    padding: 10px 14px;
+    font: 11px/1.5 var(--mono);
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    border-top: 1px solid rgba(246, 213, 139, 0.2);
+  }
+
+  .lev-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0 42px;
+  }
+  .stat-tile {
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: linear-gradient(135deg, rgba(40, 27, 48, 0.7), rgba(20, 12, 25, 0.9));
+  }
+  .stat-num {
+    font: 700 42px/1 var(--display);
+    color: #f6d58b;
+  }
+  .stat-label {
+    font: 14px/1.5 var(--sans);
+    color: var(--text);
+    margin-top: 8px;
+  }
+
+  .lev-directory h2, .lev-principles h2 {
+    font: 700 clamp(26px, 2.8vw, 36px)/1.2 var(--display);
+    color: var(--heading);
+    margin: 10px 0 14px;
+  }
+  .lev-directory code, .arch-box code {
+    font-family: var(--mono);
+    font-size: 0.92em;
+    color: var(--mint);
+    background: rgba(162, 241, 208, 0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .dir-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 22px;
+  }
+  .dir-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(40, 27, 48, 0.72), rgba(20, 12, 25, 0.92));
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .dir-card:hover {
+    border-color: #f6d58b;
+    transform: translateY(-2px);
+  }
+  .dir-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    background: #0a0710;
+  }
+  .dir-copy {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .dir-kicker {
+    font: 11px/1.4 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #f6d58b;
+  }
+  .dir-copy h3 {
+    font: 700 24px/1.25 var(--display);
+    color: var(--heading);
+  }
+  .dir-copy p {
+    font: 15px/1.7 var(--sans);
+    color: var(--text);
+    flex: 1;
+  }
+  .dir-link {
+    font: 600 14px/1.4 var(--sans);
+    color: var(--mint);
+    margin-top: 6px;
+  }
+
+  .lev-principles { margin-top: 44px; }
+  .principles-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .lev-principles p {
+    font: 16px/1.8 var(--sans);
+    color: var(--text);
+  }
+  .arch-box {
+    display: grid;
+    gap: 14px;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: rgba(14, 9, 20, 0.75);
+  }
+  .arch-row {
+    font: 14px/1.65 var(--sans);
+    color: var(--muted);
+  }
+  .arch-row strong {
+    color: #f6d58b;
+  }
+
+  @media (max-width: 960px) {
+    .lev-hero, .dir-grid, .principles-grid { grid-template-columns: 1fr; }
+    .lev-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .lev-hero { padding: 22px; }
+    .lev-stats { grid-template-columns: 1fr; }
+  }
+</style>

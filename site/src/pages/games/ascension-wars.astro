@@ -1,0 +1,293 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+
+const pillars = [
+  {
+    kicker: 'Class Fantasy First',
+    title: 'Readable Silhouettes & Earned Levels',
+    body: 'Designed in direct answer to classless, level-less modern MMOs where every character blurs together. In Ascension Wars, your class, silhouette, stances, and class-locked gear immediately tell the world who you are.',
+  },
+  {
+    kicker: 'Factions & Cosmology',
+    title: 'The Myriad vs. The Order',
+    body: 'Two rival factions—The Myriad (Resonance, flow, making the world more magickal) and The Order (Dissonance, control, Ouroboros infighting)—structured across 9 sects per faction and 6 subsects each, scoped cleanly to 6 playable archetypes for the vertical slice.',
+  },
+  {
+    kicker: 'Modern Sanctuaries',
+    title: 'Occult Worldbuilding Without Medieval Guild Halls',
+    body: 'Each sect inhabits a distinct modern sanctuary—repurposed planetariums, hospice chapels, brick dojos and bathhouses, underground print shops, subterranean antiquities vaults, and hidden chapter forges.',
+  },
+  {
+    kicker: 'Common Areas, Missions & Frontier',
+    title: 'City Hubs, Mission Instances & Hollow Junction',
+    body: 'Sect starter quests and daily work lead you through shared urban hubs—City Hall, the Modernica Trust bank, subway lines, and dockyards—into replayable mission instances like the City Telephone Exchange, and out past the rails to Hollow Junction.',
+  },
+];
+
+const gallery = [
+  {
+    src: 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/ascension-wars/aw-exchange-signal.jpg',
+    title: 'Mission Instance · The Exchange ("The Signal")',
+    caption: 'Confronting The Signal as it steps out of the static wall screen inside the City Telephone Exchange—complete with mission & daily work tracking.',
+  },
+  {
+    src: 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/ascension-wars/aw-exchange-ritual.jpg',
+    title: 'The Exchange · Candlelit Ritual Floor',
+    caption: 'Deep inside the Exchange instance where cultists gather around a glowing emerald summoning circle beneath the catwalks.',
+  },
+  {
+    src: 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/ascension-wars/aw-chapel-wings.jpg',
+    title: 'Aleph Astra · The Hospice Chapel',
+    caption: 'Radiant wings and golden halo unfurling before stained glass and a candlelit circle, swapping between Lightsight and Veilsight stances.',
+  },
+  {
+    src: 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/ascension-wars/aw-monk-dojo.jpg',
+    title: 'Still Point · The Dojo & Afterimages',
+    caption: 'Spectral martial afterimages inside the brick Still Point dojo, surrounded by its tea house, bathhouse, scriptorium, and meditation pavilion.',
+  },
+  {
+    src: 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/ascension-wars/aw-apple-corps.jpg',
+    title: 'Discordians · Apple Corps & The Cellar',
+    caption: 'Starter infiltration beneath the Print Shop—switching between Recon and Backdoor stances beside the Hack Desk.',
+  },
+  {
+    src: 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/ascension-wars/aw-knights-forge.jpg',
+    title: 'Knights Hall · Forge & Armoury',
+    caption: 'Sparks flying from the anvil beneath glowing forge flames and wall-mounted blades inside the Knight Crusader sanctuary.',
+  },
+  {
+    src: 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/ascension-wars/aw-antiquities-vault.jpg',
+    title: 'The Antiquities Vault · Collector Sanctuary',
+    caption: 'Vaulted brick-and-timber chambers, green banker’s lamps, and heavy strongroom doors housing rare artifacts.',
+  },
+  {
+    src: 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/ascension-wars/aw-hollow-junction.jpg',
+    title: 'Hollow Junction · Out Beyond the City',
+    caption: 'Neon signage glowing through the twilight fog—a quiet mountain town past the city rail line with its motel, diner, and churchyard.',
+  },
+];
+---
+
+<Layout
+  title="Ascension Wars"
+  description="Ascension Wars is a modern-setting occult and conspiracy MMORPG prototype twenty years in the making—built in Unity around strong class identity, The Myriad vs. The Order, and modern urban sanctuaries."
+  ogImage="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/ascension-wars/aw-planetarium.jpg"
+>
+  <div class="showcase-wrap">
+    <section class="showcase-hero">
+      <div class="hero-copy">
+        <div class="kicker">Unity · Modern Occult MMORPG Prototype</div>
+        <h1>Ascension Wars</h1>
+        <p class="lead">
+          An occult conspiracy MMORPG twenty years in the making. Modern cities, hidden sanctuaries, rival cosmologies—and unmistakable class identity where what you wear and wield actually defines who you are.
+        </p>
+        <div class="status-pills">
+          <span class="pill accent">● Early Prototype</span>
+          <span class="pill">2 Factions · 9 Sects Each</span>
+          <span class="pill">6 Playable Slice Archetypes</span>
+        </div>
+      </div>
+      <div class="hero-frame">
+        <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/ascension-wars/aw-planetarium.jpg" alt="Ascension Wars Unity prototype inside The Meridian Planetarium of Aleph Astra beneath the starry dome and dual-sphere Star Projector." />
+      </div>
+    </section>
+
+    <section class="pillars-section">
+      <div class="section-label">Design Pillars</div>
+      <h2>Why class identity matters</h2>
+      <div class="pillars-grid">
+        {pillars.map((p) => (
+          <article class="pillar-card">
+            <div class="pillar-kicker">{p.kicker}</div>
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="gallery-section">
+      <div class="section-label">Sects, Mission Instances &amp; World Zones</div>
+      <h2>The Exchange, sect halls, city hubs &amp; Hollow Junction</h2>
+      <p class="section-desc">
+        In-engine Unity captures from the City Telephone Exchange mission instance, starter sanctuaries across the playable sects, shared city hubs, and Hollow Junction beyond the rails.
+      </p>
+      <div class="gallery-grid">
+        {gallery.map((item) => (
+          <figure class="gallery-card">
+            <img src={item.src} alt={item.title} loading="lazy" />
+            <figcaption>
+              <strong>{item.title}</strong>
+              <span>{item.caption}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="roadmap-panel design-panel">
+      <div class="kicker">Development Note</div>
+      <h2>Scoping a 20-year dream into a playable vertical slice</h2>
+      <p>
+        Rather than getting trapped in endless lore documents, Ascension Wars is being actively prototyped in Unity one archetype, hub, and combat loop at a time—starting with six signature classes across The Myriad and The Order so character models, gear silhouettes, and game feel stay handmade and legible.
+      </p>
+      <div class="bottom-actions">
+        <a href="/games" class="design-button">← Back to all Games</a>
+        <a href="https://youtube.com/channel/UClWbNxQMrx-XB3h8xXh_oxQ/" target="_blank" rel="noopener noreferrer" class="design-button primary">Follow dev videos on YouTube ↗</a>
+      </div>
+    </section>
+  </div>
+
+  <Footer />
+</Layout>
+
+<style>
+  .showcase-wrap {
+    padding: 20px 3% 48px;
+  }
+  .showcase-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+    gap: 32px;
+    align-items: center;
+    padding: 36px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: radial-gradient(ellipse at top right, rgba(255, 130, 120, 0.16), transparent 60%), linear-gradient(135deg, #201525, #120c18);
+  }
+  .showcase-hero h1 {
+    font: 700 clamp(36px, 4.5vw, 62px)/1.05 var(--display);
+    color: var(--heading);
+    margin: 14px 0 18px;
+    letter-spacing: 0.04em;
+  }
+  .lead {
+    font: 18px/1.75 var(--sans);
+    color: var(--text);
+    max-width: 44ch;
+  }
+  .status-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font: 12px/1.3 var(--mono);
+    color: var(--lavender);
+    background: rgba(20, 12, 25, 0.7);
+  }
+  .pill.accent {
+    border-color: var(--coral);
+    color: var(--coral);
+  }
+  .hero-frame {
+    border-radius: 7px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 130, 120, 0.45);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+  .hero-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .pillars-section, .gallery-section {
+    margin-top: 48px;
+  }
+  .pillars-section h2, .gallery-section h2, .roadmap-panel h2 {
+    font: 700 clamp(26px, 2.8vw, 36px)/1.2 var(--display);
+    color: var(--heading);
+    margin: 10px 0 20px;
+  }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .pillar-card {
+    padding: 26px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: linear-gradient(135deg, rgba(40, 27, 48, 0.7), rgba(20, 12, 25, 0.85));
+  }
+  .pillar-kicker {
+    font: 11px/1.4 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--coral);
+    margin-bottom: 8px;
+  }
+  .pillar-card h3 {
+    font: 600 20px/1.35 var(--display);
+    color: var(--heading);
+    margin-bottom: 10px;
+  }
+  .pillar-card p {
+    font: 15px/1.75 var(--sans);
+    color: var(--text);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .gallery-card {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--panel);
+  }
+  .gallery-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    background: #0d0912;
+  }
+  .gallery-card figcaption {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .gallery-card strong {
+    font: 600 17px/1.3 var(--display);
+    color: var(--heading);
+  }
+  .gallery-card span {
+    font: 14px/1.6 var(--sans);
+    color: var(--muted);
+  }
+
+  .roadmap-panel {
+    margin-top: 48px;
+  }
+  .roadmap-panel p {
+    font: 16px/1.8 var(--sans);
+    color: var(--text);
+    max-width: 72ch;
+    margin-bottom: 24px;
+  }
+  .bottom-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .showcase-hero, .pillars-grid, .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+    .showcase-hero {
+      padding: 24px;
+    }
+  }
+</style>

@@ -1,11 +1,17 @@
 <footer>
-  <div class="footer-logo">Myathe Magick System</div>
+  <div class="footer-brand">
+    <div class="footer-logo">Myathe Magick System</div>
+    <div class="footer-sub">At the frontiers of cybermagick · © {new Date().getFullYear()}</div>
+  </div>
   <div class="footer-links">
-    <a href="https://youtube.com/channel/UClWbNxQMrx-XB3h8xXh_oxQ/" target="_blank">YouTube</a>
-    <a href="https://myathemagick.substack.com/" target="_blank">Substack</a>
-    <a href="https://ko-fi.com/myathemagick" target="_blank">Ko-fi</a>
-    <a href="https://www.facebook.com/profile.php?id=61563102456940" target="_blank">Facebook</a>
-    <a href="https://x.com/MyatheMagick" target="_blank">X</a>
+    <a href="https://github.com/myathemagick-netizen" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://youtube.com/channel/UClWbNxQMrx-XB3h8xXh_oxQ/" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <a href="https://suno.com/@myathe_magick" target="_blank" rel="noopener noreferrer">Suno</a>
+    <a href="https://myathemagick.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a>
+    <a href="https://ko-fi.com/myathemagick" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+    <a href="https://www.facebook.com/profile.php?id=61563102456940" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a href="https://x.com/MyatheMagick" target="_blank" rel="noopener noreferrer">X</a>
+    <a href="/studio/">Studio</a>
   </div>
 </footer>
 
@@ -15,24 +21,41 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-top: 1px solid rgba(139,92,246,0.08);
+    gap: 24px;
+    border-top: 1px solid rgba(139,92,246,0.14);
+  }
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
   .footer-logo {
-    font-family: 'Cinzel', serif;
+    font-family: var(--display, 'Cinzel', serif);
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    color: var(--heading);
+    text-transform: uppercase;
+  }
+  .footer-sub {
+    font-family: var(--mono, monospace);
     font-size: 11px;
-    letter-spacing: 0.3em;
+    letter-spacing: 0.08em;
     color: var(--muted);
   }
-  .footer-links { display: flex; gap: 24px; }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
   .footer-links a {
     font-size: 11px;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.16em;
     color: var(--muted);
-    font-family: 'Cinzel', serif;
+    font-family: var(--display, 'Cinzel', serif);
     transition: color 0.15s;
     text-decoration: none;
   }
-  .footer-links a:hover { color: var(--lavender); }
+  .footer-links a:hover { color: var(--mint); }
 
   @media (max-width: 800px) {
     footer {
@@ -42,7 +65,6 @@
       padding: 28px 24px;
     }
     .footer-links {
-      flex-wrap: wrap;
       justify-content: center;
     }
   }

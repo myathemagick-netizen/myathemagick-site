@@ -3,12 +3,13 @@ import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import Crystal from '../components/Crystal.astro';
 import { crystalPath } from '../data/crystal-path';
+
 const atlasHero = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/atlas-connections-hero.png';
 const rivvitPreview = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/tool-rivvit.png';
 const audioPreview = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/tool-audio-shear-zone.png';
-const ritesPreview = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/tool-virtual-rites.png';
-const gameConcept = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/mycelium-concept-interior.webp';
-
+const ritesPreview = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/vr-rites.jpg';
+const levogyrePreview = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/tool-levogyre.png';
+const gameCapture = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/mycelium/aftergrowth-wild.jpg';
 ---
 
 <Layout title="Home">
@@ -16,78 +17,184 @@ const gameConcept = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-re
     <div class="hero-left">
       <img class="opening-image" src={atlasHero} alt="" sizes="(max-width: 800px) 94vw, 52vw" loading="eager" fetchpriority="high" />
       <div class="opening-copy">
-      <img class="hero-wordmark" src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/myathe-magick-wordmark.png" alt="Myathe Magick" width="2087" height="753" />
-      <h1>Thirty years at the<br><em>edge of the map</em></h1>
-      <p class="tagline">A living system at the intersection of sacred geometry, chaos magick, torsion field physics, and the structure of time itself.</p>
-      <div class="cta-row">
-        <a href="/system" class="btn-primary">Enter the System</a>
-        <a href="/tools" class="btn-ghost">Explore the tools</a>
-      </div></div>
+        <img class="hero-wordmark" src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/myathe-magick-wordmark.png" alt="Myathe Magick" width="2087" height="753" />
+        <h1>Thirty years at the<br><em>edge of the map</em></h1>
+        <p class="tagline">A living system at the intersection of sacred geometry, chaos magick, torsion field physics, VR ritual tools, and metaphysical game design.</p>
+        <div class="cta-row">
+          <a href="/system" class="btn-primary">Enter the System</a>
+          <a href="/tools" class="btn-ghost">Explore the tools</a>
+          <a href="/games" class="btn-ghost">Playable worlds</a>
+        </div>
+      </div>
       <span class="art-caption">Atlas / Illustrative artwork</span>
     </div>
     <article class="opening-game">
-      <img class="opening-image" src={gameConcept} alt="Mycelium concept art: fungi reclaiming an industrial interior." width={1000} loading="eager" />
-      <span class="development-badge">In development · Concept art</span>
-      <div class="game-copy"><h2 class="mycelium-title"><img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/mycelium-logo.png" alt="Mycelium" width="2079" height="756" /></h2><p>What's left behind. What grows back. A voxel survival game of ruins, scavenging, and fungal regrowth.</p><a class="design-button" href="/game">Follow development →</a></div>
+      <img class="opening-image" src={gameCapture} alt="Mycelium: Aftergrowth in-engine capture showing reclaimed voxel terrain, shoreline water, and atmospheric lighting." width={1000} loading="eager" />
+      <span class="development-badge">Alpha 623+ · Dec 2026 Overhaul</span>
+      <div class="game-copy">
+        <h2 class="mycelium-title"><img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh/mycelium-logo.png" alt="Mycelium" width="2079" height="756" /></h2>
+        <p>What's left behind. What grows back. A voxel survival game of ruins, scavenging, strain-folk, and fungal regrowth.</p>
+        <div class="hero-game-actions">
+          <a class="design-button" href="/game">Explore Mycelium →</a>
+          <a class="design-button subtle" href="/games">All 3 Games →</a>
+        </div>
+      </div>
     </article>
   </section>
+
+  <!-- CRYSTAL PATH -->
   <section class="crystal-section" aria-labelledby="crystal-heading">
     <div class="crystal-row">
       <div class="crystal-label"><h2 id="crystal-heading">Crystal Path</h2><p>Seven principles.<br />One living system.</p></div>
-      {crystalPath.map((element,index) => <div class="crystal-item" data-crystal={element.id}>
-        <a href={`/system/${element.id}`} class="crystal-link" aria-describedby={`crystal-description-${element.id}`} data-crystal-select={element.id}><Crystal icon={element.icon} color={element.color} size={76} /><span>{element.name}</span></a>
-        <button class="crystal-details" type="button" data-crystal-select={element.id} aria-controls="crystal-info" aria-pressed={index===0} aria-label={`Show information about ${element.name}`}>Details</button>
-      </div>)}
+      {crystalPath.map((element, index) => (
+        <div class="crystal-item" data-crystal={element.id}>
+          <a href={`/system/${element.id}`} class="crystal-link" aria-describedby={`crystal-description-${element.id}`} data-crystal-select={element.id}>
+            <Crystal icon={element.icon} color={element.color} size={76} />
+            <span>{element.name}</span>
+          </a>
+          <button class="crystal-details" type="button" data-crystal-select={element.id} aria-controls="crystal-info" aria-pressed={index === 0} aria-label={`Show information about ${element.name}`}>Details</button>
+        </div>
+      ))}
     </div>
     <div class="crystal-info" id="crystal-info">
-      {crystalPath.map((element,index) => <div class="crystal-info-content" data-crystal-panel={element.id} hidden={index!==0}>
-        <div><h3>{element.name}</h3><p id={`crystal-description-${element.id}`}>{element.description}</p></div>
-        <a class="design-button" href={`/system/${element.id}`}>Explore {element.name.split(' / ')[0]} →</a>
-      </div>)}
+      {crystalPath.map((element, index) => (
+        <div class="crystal-info-content" data-crystal-panel={element.id} hidden={index !== 0}>
+          <div>
+            <h3>{element.name}</h3>
+            <p id={`crystal-description-${element.id}`}>{element.description}</p>
+          </div>
+          <a class="design-button" href={`/system/${element.id}`}>Explore {element.name.split(' / ')[0]} →</a>
+        </div>
+      ))}
     </div>
     <p class="crystal-hint">Hover or focus a crystal to read about it. Select Details on touch screens; select the crystal to open its page.</p>
   </section>
-  <!-- TOOLS -->
+
+  <!-- GAMES & WORLDS SPOTLIGHT -->
+  <section class="worlds-section" aria-labelledby="worlds-heading">
+    <div class="tools-heading">
+      <h2 id="worlds-heading">Games & worlds in development</h2>
+      <span class="kicker">Godot · Unity · Open-Source Addons</span>
+    </div>
+    <div class="worlds-grid">
+      <a href="/game" class="world-card">
+        <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/mycelium/aftergrowth-wild.jpg" alt="Mycelium: Aftergrowth voxel landscape" loading="lazy" />
+        <div class="world-copy">
+          <div class="world-tag">Godot 4.7 · Voxel Survival</div>
+          <div class="world-name">Mycelium: Aftergrowth</div>
+          <div class="world-desc">Reclaimed ruins, living fungal ecology, 127 creatures & strain-folk, automation machines, and the Dec 2026 visual & UI overhaul.</div>
+          <div class="tool-link">Explore Mycelium →</div>
+        </div>
+      </a>
+      <a href="/games/underbloom" class="world-card">
+        <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/underbloom/duel-preview.jpg" alt="Underbloom occult mycelium card duel" loading="lazy" />
+        <div class="world-copy">
+          <div class="world-tag">Godot 4.7 · Occult Card Duel</div>
+          <div class="world-name">Underbloom</div>
+          <div class="world-desc">Contestable Roots across subterranean sites, 3-Boss Expeditions with Mycelial Grafts, and Local 2P Pass-and-Play powered by a PvP-ready protocol.</div>
+          <div class="tool-link">Explore Underbloom →</div>
+        </div>
+      </a>
+      <a href="/games/ascension-wars" class="world-card">
+        <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/ascension-wars/aw-planetarium.jpg" alt="Ascension Wars Unity prototype inside The Meridian Planetarium of Aleph Astra" loading="lazy" />
+        <div class="world-copy">
+          <div class="world-tag">Unity · Modern Occult MMORPG</div>
+          <div class="world-name">Ascension Wars</div>
+          <div class="world-desc">20 years of modern-conspiracy worldbuilding—distinct sect sanctuaries, class-locked gear, urban common areas, and Hollow Junction.</div>
+          <div class="tool-link">Explore Ascension Wars →</div>
+        </div>
+      </a>
+    </div>
+    <a href="/games" class="all-tools">Explore all games & WoW addons →</a>
+  </section>
+
+  <!-- TOOLS & SANCTUARIES -->
   <section class="tools-section">
-    <div class="tools-heading"><h2>Tools you can step into</h2><span class="kicker">Actual interface previews</span></div>
+    <div class="tools-heading">
+      <h2>Tools &amp; sanctuaries you can step into</h2>
+      <span class="kicker">Raspberry Pi OS · WebXR · Audio</span>
+    </div>
+
+    <div class="temple-callout design-panel">
+      <img src="https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-refresh-2026/temple/temple-08.jpg" alt="Levogyre OS (TEMPLE) VR Chamber showing Maya Tzolkin wheel, biorhythms, Moon phases, and planetary hours." loading="lazy" />
+      <div class="temple-callout-copy">
+        <span class="kicker">Raspberry Pi OS · 9 Traditions · 12 VR Rooms · 26 CLI Tools</span>
+        <h3>Levogyre OS (TEMPLE)</h3>
+        <p>A magick-themed Raspberry Pi desktop and Quest WebXR sanctuary governed by real-time sky cycles, seven calendars, primary-source grimoires (1591–1912), Midnight the familiar, and <strong>The Hall</strong>—a central VR hub with glowing doors into every room.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="/levogyre-os" class="design-button primary">Explore Levogyre OS →</a>
+          <a href="/levogyre-os/vr" class="design-button">12 VR Rooms &amp; The Hall →</a>
+          <a href="/levogyre-os/traditions" class="design-button">9 Traditions →</a>
+        </div>
+      </div>
+    </div>
+
     <div class="tools-grid">
       <a href="https://myathemagick-netizen.github.io/audio-shear-zone/" target="_blank" rel="noopener noreferrer" class="tool-card">
         <img class="tool-preview" src={audioPreview} alt="Audio Shear Zone interface showing frequency presets and binaural controls." width={720} loading="lazy" />
-        <div class="tool-copy"><div class="tool-icon">◉</div>
-        <div class="tool-name">Audio Shear Zone</div>
-        <div class="tool-desc">Binaural attunement engine. 25 Crystal Path presets, Solfeggio carriers, environmental soundscapes, and Live Earth Sync via NOAA space weather data.</div>
-        <div class="tool-link">↗ Open tool</div></div>
+        <div class="tool-copy">
+          <div class="tool-name">Audio Shear Zone</div>
+          <div class="tool-desc">Binaural attunement engine with 25 Crystal Path presets, Monroe Gateway Focus levels, Solfeggio carriers, and NOAA Live Earth Sync.</div>
+          <div class="tool-link">↗ Open tool</div>
+        </div>
       </a>
-      <a href="https://myathemagick-netizen.github.io/RiVViT/" target="_blank" class="tool-card">
+      <a href="https://myathemagick-netizen.github.io/RiVViT/" target="_blank" rel="noopener noreferrer" class="tool-card">
         <img class="tool-preview" src={rivvitPreview} alt="RiVViT interactive Earth globe with green network lines and vortex nodes." width={720} loading="lazy" />
-        <div class="tool-copy"><div class="tool-icon">⬡</div>
-        <div class="tool-name">RiVViT</div>
-        <div class="tool-desc">An interactive VR globe mapping the icosahedral riftline network across the Earth's surface. Open in any browser or headset.</div>
-        <div class="tool-link">↗ Open globe</div></div>
+        <div class="tool-copy">
+          <div class="tool-name">RiVViT</div>
+          <div class="tool-desc">Interactive Three.js & Quest WebXR globe mapping all 30 icosahedral riftline corridors, comparison grids, and the 1830–2026 Novelty Wave observatory.</div>
+          <div class="tool-link">↗ Open globe</div>
+        </div>
       </a>
       <a href="https://myathemagick-netizen.github.io/virtual-rites/" target="_blank" rel="noopener noreferrer" class="tool-card">
-        <img class="tool-preview" src={ritesPreview} alt="Virtual Rites interface with ritual choices and Stonehenge beneath an aurora sky." width={720} loading="lazy" />
-        <div class="tool-copy"><div class="tool-icon">✧</div><div class="tool-name">Virtual Rites</div><div class="tool-desc">Ritual spaces you can step into in a web browser or VR headset. Choose a rite, a place, and an intent, with voice guidance or at your own pace.</div><div class="tool-link">↗ Enter a ritual space</div></div>
+        <img class="tool-preview" src={ritesPreview} alt="Virtual Rites inside Temple of the Black Sun with glowing Chaos Star and orbital controls." width={720} loading="lazy" />
+        <div class="tool-copy">
+          <div class="tool-name">Virtual Rites</div>
+          <div class="tool-desc">Scriptable JSON rituals across VR sanctuaries (Stonehenge, Black Sun, Grove, Orbit) or Quest AR/Passthrough in your own room—with tarot readings alongside Midnight, sigils, and live planetary hours.</div>
+          <div class="tool-link">↗ Enter a ritual space</div>
+        </div>
+      </a>
+      <a href="https://myathemagick-netizen.github.io/levogyre/" target="_blank" rel="noopener noreferrer" class="tool-card">
+        <img class="tool-preview" src={levogyrePreview} alt="Levogyre 3D golden-ratio gyroscope visualization." width={720} loading="lazy" />
+        <div class="tool-copy">
+          <div class="tool-name">Levogyre</div>
+          <div class="tool-desc">Interactive WebXR golden-ratio gyroscope inspired by Paul Laffoley—visualizing counter-rotation and mesogyric circulation in 3D space.</div>
+          <div class="tool-link">↗ Open Levogyre</div>
+        </div>
       </a>
     </div>
-    <a href="/tools" class="all-tools">Explore all instruments →</a>
+
+    <a href="/tools" class="all-tools">Explore all browser instruments →</a>
   </section>
 
-
   <section class="feature-deck" aria-label="Explore Myathe Magick">
-    <article class="design-panel"><span class="kicker">01 / The Atlas</span><h2>At the edge of the map</h2><p>A Pataphysical Atlas of Chronon Geography. Explore the Grid of Rifts and Vortices, from the introduction through six books.</p><a class="design-button" href="/system/atlas">Read the Atlas ↗</a></article>
-    <article class="design-panel"><span class="kicker">02 / Writing & sound</span><h2>Other landscapes</h2><p>Essays, music, and ideas from the world of Myathe Magick.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="design-button" href="/writing">Read writing →</a><a class="design-button" href="/music">Listen →</a></div></article>
-</section>
+    <article class="design-panel">
+      <span class="kicker">01 / The Atlas</span>
+      <h2>At the edge of the map</h2>
+      <p>A Pataphysical Atlas of Chronon Geography. Explore the Grid of Rifts and Vortices, from the introduction through six books.</p>
+      <a class="design-button" href="/system/atlas">Read the Atlas ↗</a>
+    </article>
+    <article class="design-panel">
+      <span class="kicker">02 / Watch, writing & sound</span>
+      <h2>Other landscapes</h2>
+      <p>142+ videos on cybermagick, visionary art, and metaphysical game design—plus Substack essays and Metis Temp Agency transmissions.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="design-button" href="/watch">Watch →</a>
+        <a class="design-button" href="/writing">Read writing →</a>
+        <a class="design-button" href="/music">Listen →</a>
+      </div>
+    </article>
+  </section>
 
   <!-- STATS -->
   <section class="stats-bar" aria-label="Myathe Magick in numbers">
     <div class="stat stat-crystals">
-      <div class="stat-crystal-art" aria-hidden="true">{crystalPath.map((element,i) => <span style={`--crystal-position: ${i - 3}`}><Crystal icon={element.icon} color={element.color} size={54} /></span>)}</div>
+      <div class="stat-crystal-art" aria-hidden="true">{crystalPath.map((element, i) => <span style={`--crystal-position: ${i - 3}`}><Crystal icon={element.icon} color={element.color} size={54} /></span>)}</div>
       <div class="stat-copy"><div class="stat-num">7</div><div class="stat-label">Crystal Path elements</div></div>
     </div>
     <div class="stat stat-network">
       <img class="stat-backdrop" src={rivvitPreview} alt="" width={600} loading="lazy" />
-      <div class="stat-copy"><div class="stat-num">20</div><div class="stat-label">Icosahedral riftlines</div></div>
+      <div class="stat-copy"><div class="stat-num">30</div><div class="stat-label">Icosahedral riftlines</div></div>
     </div>
     <div class="stat stat-time">
       <svg class="stat-line-art" viewBox="0 0 300 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor"><circle cx="190" cy="92" r="76"/><circle cx="190" cy="92" r="62"/><circle cx="190" cy="92" r="46"/><circle cx="190" cy="92" r="23"/><path d="M190 8V22M190 162V176M106 92H120M260 92H274M190 92L230 53M190 92L169 70M116 148L265 36"/><ellipse cx="190" cy="92" rx="90" ry="32" transform="rotate(-35 190 92)"/></g></svg>
@@ -102,6 +209,7 @@ const gameConcept = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-re
 
   <Footer />
 </Layout>
+
 <script>
   const section = document.querySelector('.crystal-section');
   const showCrystal = (id: string) => {
@@ -116,6 +224,7 @@ const gameConcept = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-re
     if (control.tagName === 'BUTTON') control.addEventListener('click', show);
   });
 </script>
+
 <style>
 .opening { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:20px; padding:24px 3%; }
 .hero-left,.opening-game { position:relative; isolation:isolate; overflow:hidden; min-height:480px; border:1px solid var(--line); border-radius:7px; }
@@ -123,23 +232,26 @@ const gameConcept = 'https://pub-eecb1a92d0fc4240bd6e42897daf01f6.r2.dev/site-re
 .hero-left :global(.opening-image) { object-position:65% center; }
 .hero-left::before { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(20,12,25,.95),rgba(20,12,25,.75) 48%,rgba(20,12,25,.16)); }
 .opening-copy { padding:36px; min-height:480px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
-.eyebrow { font:12px/1.5 monospace; letter-spacing:.18em; color:var(--lavender); margin-bottom:20px; }
-h1 { font:700 clamp(36px,4vw,60px)/1.06 var(--display); letter-spacing:-.04em; color:var(--heading); margin:0 0 22px; text-shadow:0 2px 12px #140c19; }
-h1 em { font:inherit; color:var(--heading); }
-.tagline { font:18px/1.65 var(--sans); max-width:37ch; margin-bottom:25px; color:var(--text); }
+h1 { font:700 clamp(34px,3.8vw,56px)/1.08 var(--display); letter-spacing:-.01em; color:var(--heading); margin:0 0 22px; text-shadow:0 2px 12px #140c19; }
+h1 em { font-style:italic; font-family:var(--serif); color:var(--lavender); }
+.tagline { font:17px/1.7 var(--sans); max-width:40ch; margin-bottom:25px; color:var(--text); }
 .cta-row { display:flex; flex-wrap:wrap; gap:12px; }
-.btn-primary,.btn-ghost { display:inline-flex; padding:13px 18px; border:1px solid var(--mint); border-radius:5px; font:600 14px/1.4 var(--sans); color:var(--mint); background:#140c19d9; }
+.btn-primary,.btn-ghost { display:inline-flex; padding:12px 18px; border:1px solid var(--mint); border-radius:5px; font:600 14px/1.4 var(--sans); color:var(--mint); background:#140c19d9; transition:background .15s,color .15s; }
+.btn-ghost:hover { background:#39273f; color:var(--heading); }
 .btn-primary { background:var(--coral); border-color:var(--coral); color:var(--bg); }
-.art-caption { position:absolute; bottom:9px; right:14px; font:10px/1.5 monospace; color:var(--heading); letter-spacing:.08em; text-transform:uppercase; }
+.btn-primary:hover { filter:brightness(1.08); }
+.art-caption { position:absolute; bottom:9px; right:14px; font:10px/1.5 var(--mono); color:var(--heading); letter-spacing:.08em; text-transform:uppercase; }
 .opening-game { border-color:var(--mint); display:flex; align-items:flex-end; }
-.development-badge { position:absolute; top:15px; right:15px; background:var(--coral); color:var(--bg); padding:8px 12px; border-radius:5px; font:600 11px/1.4 monospace; text-transform:uppercase; letter-spacing:.04em; }
-.game-copy { padding:80px 28px 28px; width:100%; background:linear-gradient(transparent,var(--bg) 40%); }
-.game-copy h2 { font:700 36px/1.1 var(--display); color:var(--heading); text-transform:uppercase; letter-spacing:.06em; }
-.game-copy p { font:17px/1.6 var(--sans); margin:12px 0 18px; }
+.development-badge { position:absolute; top:15px; right:15px; background:var(--coral); color:var(--bg); padding:7px 12px; border-radius:5px; font:600 11px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.05em; }
+.game-copy { padding:80px 28px 28px; width:100%; background:linear-gradient(transparent,rgba(20,12,25,.92) 42%,var(--bg) 88%); }
+.game-copy p { font:16px/1.65 var(--sans); margin:12px 0 18px; color:var(--text); }
+.hero-game-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.design-button.subtle { border-color:var(--line); color:var(--lavender); background:rgba(20,12,25,.75); }
+
 .crystal-section { margin:0 3% 25px; padding:18px 20px; border:1px solid var(--line); border-radius:7px; background:var(--panel); }
 .crystal-row { display:grid; grid-template-columns:155px repeat(7,minmax(0,1fr)); gap:10px; align-items:center; }
-.crystal-label h2 { font:14px/1.5 monospace; text-transform:uppercase; letter-spacing:.13em; color:var(--heading); }
-.crystal-label p { font:12px/1.7 monospace; color:var(--muted); margin-top:12px; }
+.crystal-label h2 { font:14px/1.5 var(--mono); text-transform:uppercase; letter-spacing:.13em; color:var(--heading); }
+.crystal-label p { font:12px/1.7 var(--mono); color:var(--muted); margin-top:12px; }
 .crystal-item { min-width:0; text-align:center; border-radius:5px; }
 .crystal-link { display:flex; flex-direction:column; align-items:center; gap:10px; font:600 12px/1.4 var(--sans); color:var(--heading); padding:8px 3px; }
 .crystal-link :global(svg) { transition:transform .18s; }
@@ -149,20 +261,40 @@ h1 em { font:inherit; color:var(--heading); }
 .crystal-info { border-top:1px solid var(--line); margin-top:16px; padding-top:16px; }
 .crystal-info-content { display:flex; align-items:center; justify-content:space-between; gap:25px; min-height:80px; }
 .crystal-info-content[hidden] { display:none; }
-.crystal-info h3 { font:600 19px/1.4 var(--sans); color:var(--heading); margin-bottom:6px; }
+.crystal-info h3 { font:600 19px/1.4 var(--display); color:var(--heading); margin-bottom:6px; }
 .crystal-info p { font:16px/1.6 var(--sans); max-width:85ch; color:var(--text); }
 .crystal-info .design-button { flex-shrink:0; min-width:170px; }
 .crystal-hint { font:11px/1.5 var(--sans); margin-top:14px; color:var(--muted); }
-.tools-section { padding:0 3% 24px; }
+
+.worlds-section, .tools-section { padding:0 3% 24px; }
 .tools-heading { display:flex; align-items:center; justify-content:space-between; gap:18px; margin:25px 0 18px; }
-.tools-heading h2 { font:700 30px/1.2 var(--display); color:var(--heading); }
-.tools-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
-.tool-card { display:block; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.tools-heading h2 { font:700 28px/1.2 var(--display); color:var(--heading); }
+
+.worlds-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.world-card { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:7px; overflow:hidden; background:rgba(34,22,42,.72); transition:border-color .2s,transform .2s; }
+.world-card:hover { border-color:var(--coral); transform:translateY(-2px); }
+.world-card img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; background:#0d0912; }
+.world-copy { padding:22px; display:flex; flex-direction:column; flex:1; }
+.world-tag { font:11px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.12em; color:var(--lavender); margin-bottom:8px; }
+.world-name { font:700 22px/1.25 var(--display); color:var(--heading); margin-bottom:10px; }
+.world-desc { font:15px/1.65 var(--sans); color:var(--text); margin-bottom:16px; flex:1; }
+
+.tools-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.tool-card { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:6px; overflow:hidden; transition:border-color .2s; }
+.tool-card:hover { border-color:var(--mint); }
 .tool-card :global(.tool-preview) { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
-.tool-copy { padding:22px; }.tool-icon { display:none; }
-.tool-name { font:600 23px/1.3 var(--sans); color:var(--heading); margin-bottom:12px; }
-.tool-desc { font:16px/1.7 var(--sans); color:var(--text); margin-bottom:16px; }
-.tool-link,.all-tools { font:600 15px/1.5 var(--sans); color:var(--mint); }.all-tools { display:inline-block; margin-top:16px; }
+.tool-copy { padding:22px; display:flex; flex-direction:column; flex:1; }
+.tool-name { font:700 22px/1.3 var(--display); color:var(--heading); margin-bottom:10px; }
+.tool-desc { font:15px/1.7 var(--sans); color:var(--text); margin-bottom:16px; flex:1; }
+.tool-link,.all-tools { font:600 15px/1.5 var(--sans); color:var(--mint); }
+.all-tools { display:inline-block; margin-top:16px; }
+.all-tools:hover { text-decoration:underline; }
+
+.temple-callout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:28px; align-items:center; margin:0 0 22px; padding:24px; border-color:rgba(246,213,139,.45); }
+.temple-callout img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:6px; border:1px solid var(--line); }
+.temple-callout h3 { font:700 26px/1.2 var(--display); color:var(--heading); margin:10px 0 12px; }
+.temple-callout p { font:16px/1.7 var(--sans); color:var(--text); margin-bottom:20px; }
+
 .feature-deck { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .stats-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:28px 3% 35px; gap:16px; }
 .stat { position:relative; isolation:isolate; overflow:hidden; min-height:210px; border:1px solid var(--line); border-radius:7px; background:var(--panel); display:flex; align-items:flex-end; }
@@ -179,8 +311,13 @@ h1 em { font:inherit; color:var(--heading); }
 .stat-crystal-art { position:absolute; inset:0; z-index:-2; display:flex; justify-content:center; align-items:flex-start; gap:0; padding-top:25px; }
 .stat-crystal-art span { width:32px; flex-shrink:0; transform:translateY(calc(var(--crystal-position) * var(--crystal-position) * 3px)) rotate(calc(var(--crystal-position) * 7deg)); }
 .stat-crystal-art :global(svg) { width:54px; max-width:none; }
-@media(max-width:1100px) { .crystal-row { grid-template-columns:repeat(7,minmax(0,1fr)); }.crystal-label { grid-column:1/-1; display:flex; gap:20px; align-items:center; }.crystal-label p { margin:0; }.opening-copy { padding:25px; } }
-@media(max-width:800px) { .opening { grid-template-columns:1fr; }.hero-left,.opening-game { min-height:420px; }.opening-copy { min-height:420px; }.opening-game { min-height:350px; }.crystal-row { grid-template-columns:repeat(4,minmax(0,1fr)); }.crystal-info-content { flex-direction:column; align-items:flex-start; gap:15px; }.tools-grid,.feature-deck { grid-template-columns:1fr; }.tools-heading { flex-direction:column; align-items:flex-start; }.stats-bar { grid-template-columns:repeat(2,1fr); } }
-@media(max-width:480px) { .crystal-row { grid-template-columns:repeat(2,minmax(0,1fr)); }.crystal-label { display:block; }.crystal-label p { margin-top:6px; }.opening-copy { padding:24px; }.game-copy { padding:70px 24px 24px; } }
-.hero-wordmark{display:block;width:100%;max-width:510px;height:auto;margin:0 0 18px;filter:drop-shadow(0 2px 10px #170c27)}.mycelium-title{margin:0 0 14px}.mycelium-title img{display:block;width:100%;max-width:510px;height:auto;filter:drop-shadow(0 0 12px rgba(64,236,216,.3))}</style>
 
+.hero-wordmark { display:block; width:100%; max-width:510px; height:auto; margin:0 0 18px; filter:drop-shadow(0 2px 10px #170c27); }
+.mycelium-title { margin:0 0 14px; }
+.mycelium-title img { display:block; width:100%; max-width:460px; height:auto; filter:drop-shadow(0 0 12px rgba(64,236,216,.3)); }
+
+@media(max-width:1100px) { .crystal-row { grid-template-columns:repeat(7,minmax(0,1fr)); } .crystal-label { grid-column:1/-1; display:flex; gap:20px; align-items:center; } .crystal-label p { margin:0; } .opening-copy { padding:25px; } }
+@media(max-width:900px) { .worlds-grid, .tools-grid, .temple-callout { grid-template-columns:1fr; } }
+@media(max-width:800px) { .opening { grid-template-columns:1fr; } .hero-left,.opening-game { min-height:420px; } .opening-copy { min-height:420px; } .opening-game { min-height:360px; } .crystal-row { grid-template-columns:repeat(4,minmax(0,1fr)); } .crystal-info-content { flex-direction:column; align-items:flex-start; gap:15px; } .feature-deck { grid-template-columns:1fr; } .tools-heading { flex-direction:column; align-items:flex-start; } .stats-bar { grid-template-columns:repeat(2,1fr); } }
+@media(max-width:480px) { .crystal-row { grid-template-columns:repeat(2,minmax(0,1fr)); } .crystal-label { display:block; } .crystal-label p { margin-top:6px; } .opening-copy { padding:24px; } .game-copy { padding:70px 24px 24px; } }
+</style>

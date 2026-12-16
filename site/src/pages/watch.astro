@@ -5,10 +5,14 @@ import { getCollection } from 'astro:content';
 
 const allVideos = await getCollection('videos');
 
+const byDateDesc = (a: (typeof allVideos)[number], b: (typeof allVideos)[number]) =>
+  (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0);
+
 const featured = allVideos.find(v => v.data.featured === true);
-const essays = allVideos.filter(v => v.data.category === 'essay');
-const music = allVideos.filter(v => v.data.category === 'music');
-const shorts = allVideos.filter(v => v.data.category === 'short');
+const essays = allVideos.filter(v => v.data.category === 'essay').sort(byDateDesc);
+const devlogs = allVideos.filter(v => v.data.category === 'devlog').sort(byDateDesc);
+const music = allVideos.filter(v => v.data.category === 'music').sort(byDateDesc);
+const shorts = allVideos.filter(v => v.data.category === 'short').sort(byDateDesc);
 ---
 
 <Layout title="Watch">
@@ -17,7 +21,7 @@ const shorts = allVideos.filter(v => v.data.category === 'short');
   <div class="page-header">
     <div class="eyebrow">Watch</div>
     <h1>The moving archive</h1>
-    <p class="intro">Essay videos, music, and Nyx Nightshade transmissions — organized by type, tagged by theme.</p>
+    <p class="intro">Essay videos, game development notebooks, music, and Nyx Nightshade transmissions — organized by type, tagged by theme.</p>
   </div>
 
   <!-- FEATURED -->
@@ -64,6 +68,32 @@ const shorts = allVideos.filter(v => v.data.category === 'short');
       ))}
     </div>
   </div>
+
+  <!-- GAME DEVLOGS -->
+  {devlogs.length > 0 && (
+    <div class="section">
+      <div class="section-head">
+        <div class="section-label">Game Devlogs & Demos</div>
+        <a href="/games" class="section-more">Explore all games →</a>
+      </div>
+      <div class="section-desc">Development notebooks from Mycelium: Aftergrowth — with upcoming tours of TEMPLE, Underbloom, and Ascension Wars.</div>
+      <div class="video-grid">
+        {devlogs.map(v => (
+          <a href={`https://youtube.com/watch?v=${v.data.youtubeId}`} target="_blank" rel="noopener noreferrer" class="video-card">
+            <div class="thumb">
+              <img src={`https://img.youtube.com/vi/${v.data.youtubeId}/mqdefault.jpg`} alt={v.data.title} loading="lazy"/>
+              <div class="play-overlay-sm">▶</div>
+            </div>
+            <div class="card-body">
+              <div class="card-tag">{v.data.theme}</div>
+              <div class="card-title">{v.data.title}</div>
+              <div class="card-desc">{v.data.description}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  )}
 
   <!-- MUSIC -->
   <div class="section">
@@ -112,8 +142,8 @@ const shorts = allVideos.filter(v => v.data.category === 'short');
   </div>
 
   <div class="channel-link">
-    <span class="channel-text">76 videos and counting</span>
-    <a href="https://youtube.com/channel/UClWbNxQMrx-XB3h8xXh_oxQ/" target="_blank" class="watch-btn">↗ Full channel on YouTube</a>
+    <span class="channel-text">142+ videos and counting</span>
+    <a href="https://youtube.com/channel/UClWbNxQMrx-XB3h8xXh_oxQ/" target="_blank" rel="noopener noreferrer" class="watch-btn">↗ Full channel on YouTube</a>
   </div>
 
   <Footer />
