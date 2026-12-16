@@ -28,8 +28,6 @@ export const GET: APIRoute = async ({ site }) => {
     '/game',
     ...gamePreview.sections.map((s) => `/game/${s.id}`),
     '/about',
-    '/studio/',
-    '/studio/privacy/',
   ];
 
   const uniquePaths = [...new Set(staticPaths)];
